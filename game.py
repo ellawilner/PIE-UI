@@ -33,11 +33,13 @@ class Game:
             if current_screen == "home":
                 result = self.screens.homescreen(screen, events)
 
-                if result in ("homing", "select_design", "draw_design"):
+                if result in ("homing", "select_design", "draw_design", "simulate"):
                     current_screen = result
 
                     if result == "homing":
                         self.screens.homing_started_at = pygame.time.get_ticks()
+                    elif result == "simulate":
+                        self.screens.start_simulation()
 
             elif current_screen == "homing":
                 result = self.screens.homing_screen(screen, events)
@@ -56,7 +58,14 @@ class Game:
                 result = self.screens.draw_screen(screen, events)
 
                 if result == "home":
-                    print("Drawing commands:", len(self.screens.drawing_path))
+                    print("Drawing G-code:")
+                    print("\n".join(self.screens.drawing_gcode))
+                    current_screen = "home"
+
+            elif current_screen == "simulate":
+                result = self.screens.simulate_screen(screen, events)
+
+                if result == "home":
                     current_screen = "home"
 
             pygame.display.flip()

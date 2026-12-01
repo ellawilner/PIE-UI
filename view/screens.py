@@ -1,4 +1,12 @@
+from pathlib import Path
+
 import pygame
+
+from view.gcode_preview import (
+    GCodePreview,
+    PAPER_HEIGHT_MM as GCODE_PAPER_HEIGHT_MM,
+    PAPER_WIDTH_MM as GCODE_PAPER_WIDTH_MM,
+)
 
 
 class Screens:
@@ -14,8 +22,10 @@ class Screens:
     SURFACE = (255, 252, 244)
     MUTED = (125, 126, 132)
     BORDER = (229, 222, 210)
-    PAPER_WIDTH_MM = 297
-    PAPER_HEIGHT_MM = 210
+    PAPER_WIDTH_MM = GCODE_PAPER_WIDTH_MM
+    PAPER_HEIGHT_MM = GCODE_PAPER_HEIGHT_MM
+    PEN_UP_Z = 0
+    PEN_DOWN_Z = 1
     DESIGN_COLORS = (
         PURPLE, BLUE, (146, 155, 133), (193, 142, 112),
         (164, 135, 168), (123, 148, 150), (196, 162, 117), (127, 136, 169)
@@ -31,7 +41,9 @@ class Screens:
         self.strokes = []
         self.current_stroke = None
         self.is_drawing = False
-        self.drawing_path = []
+        self.drawing_gcode = []
+        self.gcode_preview = None
+        self.simulation_clock = None
 
         pygame.font.init()
         self.large_font = pygame.font.SysFont("Segoe UI", 52, bold=True)
@@ -101,27 +113,58 @@ class Screens:
         self.text_creator(screen, "Choose your settings and begin :)", center, 274, self.small_font, self.MUTED)
         pygame.draw.line(screen, self.LAVENDER, (center - 28, 314), (center + 28, 314), 3)
 
-        start_card = pygame.Rect(center - 440, 342, 880, 160)
+        home_card_width = min(1040, self.width - 80)
+        start_card = pygame.Rect(
+            center - home_card_width // 2, 342, home_card_width, 160
+        )
         self.draw_card(screen, start_card)
         self.text_creator(screen, "Get Started", center, start_card.y + 37,
                           self.medium_font, self.NAVY)
         actions = [
-            ("Homing", center - 270, "homing"),
-            ("Preset Designs", center, "select_design"),
-            ("Draw Design", center + 270, "draw_design"),
+            ("Homing", "homing", True),
+            ("Preset Designs", "select_design", True),
+            ("Draw Design", "draw_design", True),
+            ("Simulate", "simulate", bool(self.drawing_gcode)),
         ]
-        for label, x, action in actions:
-            if self.button_creator(screen, events, label, x, start_card.y + 105, 220, 54, self.BLUE):
+        action_gap = 20
+        action_width = min(
+            220,
+            (start_card.width - 80 - (len(actions) - 1) * action_gap)
+            // len(actions),
+        )
+        action_group_width = (
+            len(actions) * action_width + (len(actions) - 1) * action_gap
+        )
+        first_action_x = (
+            center - action_group_width // 2 + action_width // 2
+        )
+        for index, (label, action, enabled) in enumerate(actions):
+            x = first_action_x + index * (action_width + action_gap)
+            if self.button_creator(
+                screen, events, label, x, start_card.y + 105,
+                action_width, 54,
+                self.BLUE, enabled=enabled
+            ):
                 return action
 
-        controls = pygame.Rect(center - 440, 557, 880, 160)
+        controls = pygame.Rect(
+            center - home_card_width // 2, 557, home_card_width, 160
+        )
         self.draw_card(screen, controls)
         self.text_creator(screen, "Job Controls", center, controls.y + 38, self.medium_font, self.NAVY)
         button_y = controls.y + 105
+        control_gap = 50
+        control_width = min(
+            220, (controls.width - 80 - 2 * control_gap) // 3
+        )
+        control_group_width = 3 * control_width + 2 * control_gap
+        first_control_x = (
+            center - control_group_width // 2 + control_width // 2
+        )
 
         if self.button_creator(
             screen, events, "In Progress..." if self.started else "Start Job",
-            center - 270, button_y, 220, 54,
+            first_control_x, button_y, control_width, 54,
             self.START_GREEN if self.started else self.BLUE,
             enabled=not self.started, disabled_color=self.START_GREEN
         ):
@@ -129,19 +172,27 @@ class Screens:
 
         if self.button_creator(
             screen, events, "Resume Job" if self.paused else "Pause Job",
-            center, button_y, 220, 54,
+            first_control_x + control_width + control_gap, button_y,
+            control_width, 54,
             self.PAUSE_YELLOW,
             enabled=self.started or self.paused
         ):
             self.paused = not self.paused
 
         if self.button_creator(
-            screen, events, "Stop Job", center + 270, button_y,
-            220, 54, self.PINK, enabled=self.started or self.paused
+            screen, events, "Stop Job",
+            first_control_x + 2 * (control_width + control_gap), button_y,
+            control_width, 54, self.PINK, enabled=self.started or self.paused
         ):
             self.started, self.paused = False, False
             return "stop_job"
         return None
+
+    def save_gcode(self):
+        file_path = Path(__file__).resolve().parent.parent / "drawing.gcode"
+        with file_path.open("w", encoding="utf-8", newline="\n") as output:
+            output.write("\n".join(self.drawing_gcode) + "\n")
+        return file_path
 
     # HOMING SCREEN
 
@@ -216,6 +267,22 @@ class Screens:
 
     # DRAWING SCREEN
 
+    def _drawing_paper_rect(self):
+        center = self.width // 2
+        paper_width = int(0.9 * min(
+            self.width - 200,
+            int(
+                (self.height - 300)
+                * self.PAPER_WIDTH_MM / self.PAPER_HEIGHT_MM
+            )
+        ))
+        paper_height = int(
+            paper_width * self.PAPER_HEIGHT_MM / self.PAPER_WIDTH_MM
+        )
+        paper = pygame.Rect(0, 0, paper_width, paper_height)
+        paper.center = (center, self.height // 2 + 23)
+        return paper
+
     def draw_screen(self, screen, events):
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
@@ -223,13 +290,7 @@ class Screens:
         self.text_creator(screen, "Draw Your Design", center, 127, self.large_font, self.NAVY)
         self.text_creator(screen, "Click and drag on the page to draw.",
                           center, 175, self.small_font, self.MUTED)
-        paper_width = int(0.9 * min(
-            self.width - 200,
-            int((self.height - 300) * self.PAPER_WIDTH_MM / self.PAPER_HEIGHT_MM)
-        ))
-        paper_height = int(paper_width * self.PAPER_HEIGHT_MM / self.PAPER_WIDTH_MM)
-        paper = pygame.Rect(0, 0, paper_width, paper_height)
-        paper.center = (center, self.height // 2 + 23)
+        paper = self._drawing_paper_rect()
         pygame.draw.rect(screen, (235, 226, 211), paper.move(0, 4), border_radius=5)
         pygame.draw.rect(screen, self.SURFACE, paper, border_radius=5)
         pygame.draw.rect(screen, self.BORDER, paper, 1, border_radius=5)
@@ -244,14 +305,15 @@ class Screens:
                                self.height - 100, 220, 58, self.PINK):
             self.is_drawing = False
             self.current_stroke = None
-            self.drawing_path = []
+            self.drawing_gcode = []
             self.strokes = []
 
         if self.button_creator(screen, events, "Confirm Drawing", center + 160,
                                self.height - 100, 280, 58, self.PURPLE):
             self.is_drawing = False
             self.current_stroke = None
-            self.drawing_path = self.convert_to_vector_path(paper)
+            self.drawing_gcode = self.convert_to_gcode(paper)
+            self.save_gcode()
             return "home"
 
         for event in events:
@@ -267,25 +329,90 @@ class Screens:
                 self.current_stroke = None
         return None
 
+    def start_simulation(self):
+        self.gcode_preview = GCodePreview(self.drawing_gcode)
+        self.simulation_clock = pygame.time.Clock()
+
+    def simulate_screen(self, screen, events):
+        preview = self.gcode_preview
+        if preview is None:
+            self.start_simulation()
+            preview = self.gcode_preview
+
+        preview.update(self.simulation_clock.tick(60) / 1000)
+        screen.fill(self.BACKGROUND)
+        self.draw_header(screen)
+        center = self.width // 2
+        self.text_creator(
+            screen, "Toolhead Simulation", center, 118, self.large_font, self.NAVY
+        )
+
+        paper = self._drawing_paper_rect()
+        paper.centery = self.height // 2 - 9
+        pygame.draw.rect(screen, (235, 226, 211), paper.move(0, 4), border_radius=5)
+        pygame.draw.rect(screen, self.SURFACE, paper, border_radius=5)
+        pygame.draw.rect(screen, self.BORDER, paper, 1, border_radius=5)
+        preview.draw(screen, paper)
+
+        position, line_number, command = preview.current_state()
+        z_status = "DOWN" if position[2] > 0.5 else "UP"
+        z_color = self.PINK if z_status == "DOWN" else self.BLUE
+        self.text_creator(
+            screen, "Line %d: %s" % (line_number, command),
+            center, self.height - 163, self.tiny_font, self.NAVY
+        )
+        self.text_creator(
+            screen,
+            "X %.2f   Y %.2f   Z %.2f (%s)" % (
+                position[0], position[1], position[2], z_status
+            ),
+            center, self.height - 139, self.small_font, z_color
+        )
+
+        button_y = self.height - 83
+        if self.button_creator(
+            screen, events, "Resume" if preview.paused else "Pause",
+            center - 220, button_y, 170, 52, self.PAUSE_YELLOW
+        ):
+            preview.paused = not preview.paused
+        if self.button_creator(
+            screen, events, "Restart", center, button_y, 170, 52, self.PURPLE
+        ):
+            preview.reset()
+        if self.button_creator(
+            screen, events, "Back to Home", center + 220, button_y,
+            190, 52, self.BLUE
+        ):
+            return "home"
+        return None
+
     # DRAWING CONVERSION
 
-    def convert_to_vector_path(self, paper):
-        path = []
+    def convert_to_gcode(self, paper):
+        commands = ["G21", "G90"]
         for stroke in self.strokes:
             if not stroke:
                 continue
             points = [
-                {
-                    "x": round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM, 2),
-                    "y": round((y - paper.top) / paper.height * self.PAPER_HEIGHT_MM, 2),
-                }
+                (
+                    round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM, 2),
+                    round((y - paper.top) / paper.height * self.PAPER_HEIGHT_MM, 2),
+                )
                 for x, y in stroke
             ]
             first, last = points[0], points[-1]
-            path.extend([
-                {"x": first["x"], "y": first["y"], "z": 0},
-                {"x": first["x"], "y": first["y"], "z": 1},
-            ])
-            path.extend({"x": point["x"], "y": point["y"], "z": 1} for point in points[1:])
-            path.append({"x": last["x"], "y": last["y"], "z": 0})
-        return path
+            commands.append(
+                f"G0 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_UP_Z:.2f}"
+            )
+            commands.append(
+                f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_DOWN_Z:.2f}"
+            )
+            commands.extend(
+                f"G1 X{x:.2f} Y{y:.2f} Z{self.PEN_DOWN_Z:.2f}"
+                for x, y in points[1:]
+            )
+            commands.append(
+                f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
+            )
+        commands.append("M2")
+        return commands
