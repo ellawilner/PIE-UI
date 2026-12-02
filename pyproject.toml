@@ -1,0 +1,6 @@
+[project]
+name = "pie-ui"
+version = "0.1.0"
+dependencies = [
+    "pyserial>=3.5",
+]

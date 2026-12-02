@@ -4,8 +4,8 @@ import re
 import pygame
 
 
-PAPER_WIDTH_MM = 297
-PAPER_HEIGHT_MM = 210
+PAPER_WIDTH_MM = 210
+PAPER_HEIGHT_MM = 297
 ANIMATION_SPEED_MM_S = 100
 WORD_PATTERN = re.compile(r"([A-Z])\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))")
 

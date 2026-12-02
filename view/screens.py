@@ -44,6 +44,7 @@ class Screens:
         self.drawing_gcode = []
         self.gcode_preview = None
         self.simulation_clock = None
+        self.job_error = ""
 
         pygame.font.init()
         self.large_font = pygame.font.SysFont("Segoe UI", 52, bold=True)
@@ -61,9 +62,15 @@ class Screens:
         self.text_creator(screen, "Sticker-WHAT?", 150, 36, self.medium_font, self.NAVY)
 
         status = "JOB PAUSED" if self.paused else (
-            "JOB IN PROGRESS" if self.started else "DEVICE READY"
+            "JOB IN PROGRESS" if self.started else (
+                "SERIAL ERROR" if self.job_error else "DEVICE READY"
+            )
         )
-        color = self.PURPLE if self.started else (83, 140, 96)
+        color = (
+            self.PINK if self.job_error and not self.started and not self.paused
+            else self.PURPLE if self.started
+            else (83, 140, 96)
+        )
         label = self.tiny_font.render(status, True, color)
         screen.blit(label, label.get_rect(midright=(self.width - 48, 36)))
 
@@ -168,7 +175,7 @@ class Screens:
             self.START_GREEN if self.started else self.BLUE,
             enabled=not self.started, disabled_color=self.START_GREEN
         ):
-            self.started, self.paused = True, False
+            return "start_job"
 
         if self.button_creator(
             screen, events, "Resume Job" if self.paused else "Pause Job",
@@ -178,6 +185,7 @@ class Screens:
             enabled=self.started or self.paused
         ):
             self.paused = not self.paused
+            return "resume_job" if not self.paused else "pause_job"
 
         if self.button_creator(
             screen, events, "Stop Job",
@@ -186,6 +194,16 @@ class Screens:
         ):
             self.started, self.paused = False, False
             return "stop_job"
+
+        if self.job_error:
+            self.text_creator(
+                screen,
+                self.job_error,
+                center,
+                controls.bottom + 18,
+                self.tiny_font,
+                self.PINK,
+            )
         return None
 
     def save_gcode(self):
