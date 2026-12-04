@@ -1,6 +1,6 @@
+#include <ctype.h>
 #include <math.h>
 #include <stdlib.h>
-#include <ctype.h>
 #include <string.h>
 #include <Servo.h>
 
@@ -9,14 +9,17 @@ const uint8_t DIRECTION_PINS[2] = {5, 6};
 const uint8_t ENABLE_PIN = 8;
 const uint8_t PEN_SERVO_PIN = 11;
 
-const float STEPS_PER_MM[2] = {40.0f, 48.0f};
+
+const float STEPS_PER_MM[2] = {29.629629f, 35.555556f};
 const float MAX_TRAVEL_MM[2] = {200.0f, 300.0f};
 const float ACCELERATION_MM_SEC2[2] = {40.0f, 40.0f};
-const float MAX_FEED_MM_MIN = 500.0f;
 const float MIN_FEED_MM_MIN = 10.0f;
+const float MAX_FEED_MM_MIN = 500.0f;
+const float DRAW_SPEED_MULTIPLIER = 1.25f;
 const uint8_t STEP_PULSE_US = 10;
+
 const int PEN_UP_ANGLE = 90;
-const int PEN_DOWN_ANGLE = 110;
+const int PEN_DOWN_ANGLE = 165;
 const uint16_t PEN_SETTLE_MS = 400;
 
 long positionSteps[2] = {0, 0};
@@ -25,6 +28,7 @@ float unitScale = 1.0f;
 float feedRateMmMin = 500.0f;
 int motionMode = 1;
 bool penIsDown = false;
+
 Servo penServo;
 
 char inputLine[100];
@@ -47,16 +51,10 @@ void reportError(const char *message) {
   Serial.println(message);
 }
 
-bool parseLine(char *line, ParsedLine &parsed, bool &hasCommand) {
-  memset(&parsed, 0, sizeof(parsed));
-  parsed.absoluteMode = absoluteMode;
-  parsed.unitScale = unitScale;
-  parsed.motionMode = motionMode;
-  parsed.feedRateMmMin = feedRateMmMin;
-  hasCommand = false;
-
+void removeComments(char *line) {
   bool inParentheses = false;
   char *write = line;
+
   for (char *read = line; *read; ++read) {
     if (*read == '(') {
       inParentheses = true;
@@ -69,6 +67,16 @@ bool parseLine(char *line, ParsedLine &parsed, bool &hasCommand) {
     }
   }
   *write = '\0';
+}
+
+bool parseLine(char *line, ParsedLine &parsed, bool &hasCommand) {
+  memset(&parsed, 0, sizeof(parsed));
+  parsed.absoluteMode = absoluteMode;
+  parsed.unitScale = unitScale;
+  parsed.motionMode = motionMode;
+  parsed.feedRateMmMin = feedRateMmMin;
+  hasCommand = false;
+  removeComments(line);
 
   char *cursor = line;
   while (*cursor) {
@@ -138,6 +146,17 @@ bool parseLine(char *line, ParsedLine &parsed, bool &hasCommand) {
   return true;
 }
 
+bool targetInTravel(const long targetSteps[2]) {
+  for (uint8_t axis = 0; axis < 2; ++axis) {
+    float targetMm = targetSteps[axis] / STEPS_PER_MM[axis];
+    if (targetMm < -0.001f || targetMm > MAX_TRAVEL_MM[axis] + 0.001f) {
+      reportError("target exceeds configured travel");
+      return false;
+    }
+  }
+  return true;
+}
+
 bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   long deltaSteps[2];
   unsigned long axisSteps[2];
@@ -145,17 +164,15 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   double distanceSquared = 0.0;
   double pathAcceleration = INFINITY;
 
+  if (!targetInTravel(targetSteps)) {
+    return false;
+  }
+
   for (uint8_t axis = 0; axis < 2; ++axis) {
-    float targetMm = targetSteps[axis] / STEPS_PER_MM[axis];
-    if (targetMm < -0.001f || targetMm > MAX_TRAVEL_MM[axis] + 0.001f) {
-      reportError("target exceeds configured travel");
-      return false;
-    }
     deltaSteps[axis] = targetSteps[axis] - positionSteps[axis];
     axisSteps[axis] = labs(deltaSteps[axis]);
-    if (axisSteps[axis] > masterSteps) {
-      masterSteps = axisSteps[axis];
-    }
+    masterSteps = max(masterSteps, axisSteps[axis]);
+
     float deltaMm = deltaSteps[axis] / STEPS_PER_MM[axis];
     distanceSquared += (double)deltaMm * deltaMm;
   }
@@ -168,16 +185,14 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   for (uint8_t axis = 0; axis < 2; ++axis) {
     float deltaMm = fabs((float)deltaSteps[axis] / STEPS_PER_MM[axis]);
     if (deltaMm > 0.0f) {
-      double axisLimitedAcceleration =
+      double limitedAcceleration =
           ACCELERATION_MM_SEC2[axis] * pathLengthMm / deltaMm;
-      if (axisLimitedAcceleration < pathAcceleration) {
-        pathAcceleration = axisLimitedAcceleration;
-      }
+      pathAcceleration = min(pathAcceleration, limitedAcceleration);
     }
   }
 
-  float selectedFeed = rapid ? MAX_FEED_MM_MIN : feedMmMin;
-  double maxSpeedMmSec = selectedFeed / 60.0;
+  double maxSpeedMmSec =
+      (rapid ? MAX_FEED_MM_MIN : feedMmMin) / 60.0;
   double distancePerStepMm = pathLengthMm / masterSteps;
 
   digitalWrite(ENABLE_PIN, LOW);
@@ -193,17 +208,18 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   for (unsigned long step = 0; step < masterSteps; ++step) {
     double midpointMm = distancePerStepMm * (step + 0.5);
     double remainingMm = pathLengthMm - midpointMm;
-    double rampDistanceMm = midpointMm < remainingMm ? midpointMm : remainingMm;
-    double speedSquared = 2.0 * pathAcceleration * rampDistanceMm;
-    double maxSpeedSquared = maxSpeedMmSec * maxSpeedMmSec;
-    if (speedSquared > maxSpeedSquared) {
-      speedSquared = maxSpeedSquared;
+    double rampDistanceMm =
+        min(midpointMm, remainingMm);
+    double speedSquared =
+        min(2.0 * pathAcceleration * rampDistanceMm,
+            maxSpeedMmSec * maxSpeedMmSec);
+    double stepInterval =
+        distancePerStepMm / sqrt(speedSquared) * 1000000.0;
+    if (!rapid) {
+      stepInterval /= DRAW_SPEED_MULTIPLIER;
     }
-    double stepInterval = distancePerStepMm / sqrt(speedSquared) * 1000000.0;
     uint32_t stepIntervalUs = (uint32_t)stepInterval;
-    if (stepIntervalUs == 0) {
-      stepIntervalUs = 1;
-    }
+    stepIntervalUs = max(stepIntervalUs, (uint32_t)1);
 
     while ((int32_t)(micros() - nextStepAt) < 0) {
       if ((uint32_t)(millis() - lastBusyAt) >= 1000) {
@@ -249,14 +265,15 @@ void processLine(char *line) {
     reportError("unsupported or malformed G-code");
     return;
   }
-
   if (!hasCommand) {
     Serial.println(F("ok"));
     return;
   }
 
-  float nextFeed = parsed.hasFeedRate ? parsed.feedRateMmMin : feedRateMmMin;
-  if (!isfinite(nextFeed) || nextFeed < MIN_FEED_MM_MIN ||
+  float nextFeed =
+      parsed.hasFeedRate ? parsed.feedRateMmMin : feedRateMmMin;
+  if (!isfinite(nextFeed) ||
+      nextFeed < MIN_FEED_MM_MIN ||
       nextFeed > MAX_FEED_MM_MIN) {
     reportError("feed rate must be 10 to 500 mm/min");
     return;
@@ -266,7 +283,8 @@ void processLine(char *line) {
   for (uint8_t axis = 0; axis < 2; ++axis) {
     long currentSteps = positionSteps[axis];
     if (parsed.hasAxis[axis]) {
-      long requestedSteps = lround(parsed.axisValueMm[axis] * STEPS_PER_MM[axis]);
+      long requestedSteps =
+          lround(parsed.axisValueMm[axis] * STEPS_PER_MM[axis]);
       targetSteps[axis] = parsed.absoluteMode
           ? requestedSteps
           : currentSteps + requestedSteps;
@@ -291,18 +309,16 @@ void processLine(char *line) {
     }
   }
 
-  for (uint8_t axis = 0; axis < 2; ++axis) {
-    float targetMm = targetSteps[axis] / STEPS_PER_MM[axis];
-    if (targetMm < -0.001f || targetMm > MAX_TRAVEL_MM[axis] + 0.001f) {
-      reportError("target exceeds configured travel");
-      return;
-    }
+  if (!targetInTravel(targetSteps)) {
+    return;
   }
 
   setPenState(targetPenDown);
+  int nextMotionMode =
+      parsed.hasMotionMode ? parsed.motionMode : motionMode;
   bool hasMovement = parsed.hasAxis[0] || parsed.hasAxis[1];
-  int nextMotionMode = parsed.hasMotionMode ? parsed.motionMode : motionMode;
-  if (hasMovement && !moveTo(targetSteps, nextFeed, nextMotionMode == 0)) {
+  if (hasMovement &&
+      !moveTo(targetSteps, nextFeed, nextMotionMode == 0)) {
     return;
   }
 
@@ -315,6 +331,7 @@ void processLine(char *line) {
 
 void setup() {
   Serial.begin(9600);
+
   penServo.attach(PEN_SERVO_PIN);
   penServo.write(PEN_UP_ANGLE);
   delay(PEN_SETTLE_MS);
@@ -336,6 +353,7 @@ void loop() {
     if (incoming == '\r') {
       continue;
     }
+
     if (incoming == '\n') {
       if (inputOverflow) {
         reportError("line too long");
