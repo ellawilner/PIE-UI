@@ -8,7 +8,12 @@ const uint8_t STEP_PINS[2] = {2, 3};
 const uint8_t DIRECTION_PINS[2] = {5, 6};
 const uint8_t ENABLE_PIN = 8;
 const uint8_t PEN_SERVO_PIN = 11;
-
+const uint8_t LIMIT_SWITCH_PINS[2] = {9,10}; // x and y limit switches wired to pin 9,10
+const uint8_t LIMIT_PRESSED = HIGH; // switches wired as normally-closed, pressed or wire disconnected = HIGH
+const bool HOME_TOWARDS_POSITIVE[2] = {false, false}; // homing siwtches at + end/0 end
+const float HOME_SEEK_RATE = 500.0f; // mm/m speed search towards homing switch (adjust if needed)
+const float HOME_LOCATE = 300.0f; // slow approach for more accuracy 
+const float HOME_PULLOFF = 2.0f; // distance to back off after hitting switch
 
 const float STEPS_PER_MM[2] = {29.629629f, 35.555556f};
 const float MAX_TRAVEL_MM[2] = {200.0f, 300.0f};
@@ -202,6 +207,7 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   delayMicroseconds(5);
 
   unsigned long accumulator[2] = {0, 0};
+  long stepsDone[2] = {0,0}; // count steps at each move so we can check if limit switch is hit
   uint32_t nextStepAt = micros();
   uint32_t lastBusyAt = millis();
 
@@ -228,11 +234,24 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
       }
     }
 
+    // allows you to move away from a touched switch and also reports error and stops machine when switch is hit. 
+    for (uint8_t axis = 0; axis < 2; ++axis) {
+      bool towardSwitch = (deltaSteps[axis]>0) == HOME_TOWARDS_POSITIVE[axis];
+      if (axisSteps[axis] > 0 && towardSwitch && digitalRead(LIMIT_SWITCH_PINS[axis]) == LIMIT_PRESSED) {
+        for (uint8_t a = 0; a < 2; ++a) {
+          positionSteps[a] += deltaSteps[a] >= 0 ? stepsDone[a] : -stepsDone[a];
+        }
+        reportError("Limit Switch Hit");
+        return false;
+      }
+    }
+
     for (uint8_t axis = 0; axis < 2; ++axis) {
       accumulator[axis] += axisSteps[axis];
       if (accumulator[axis] >= masterSteps) {
         digitalWrite(STEP_PINS[axis], HIGH);
         accumulator[axis] -= masterSteps;
+        ++stepsDone[axis];
       }
     }
 
@@ -258,8 +277,95 @@ void setPenState(bool down) {
   penIsDown = down;
 }
 
+bool switchHit(uint8_t axis) {
+  return digitalRead(LIMIT_SWITCH_PINS [axis])  == LIMIT_PRESSED;
+}
+
+// Steps both axes at the same time, each at its own step interval so both run at
+// feedMmMin. Each active axis stops on its own: when its switch equals wantHit
+// (if checkSwitch), or after maxSteps[axis] steps. Returns false if an axis ran out
+// of steps while still waiting for its switch.
+bool stepAxis(uint8_t axis, bool positive, unsigned long maxSteps, float feedMmMin, bool checkSwitch, bool wantHit) {
+  digitalWrite(ENABLE_PIN, LOW);
+  digitalWrite(DIRECTION_PINS[axis], positive ? HIGH : LOW);
+  delayMicroseconds(5); 
+
+  uint32_t intervalUs = (uint32_t)(60000000.0f / (feedMmMin * STEPS_PER_MM[axis]));
+  uint32_t nextStepAt = micros();
+  uint32_t lastBusyAt = millis();
+
+  for (unsigned long i = 0; i<maxSteps; ++i) {
+    if (checkSwitch && switchHit(axis) == wantHit) {
+      return true;
+    }
+    while ((int32_t)(micros() - nextStepAt) < 0) {
+      if ((uint32_t)(millis()- lastBusyAt) >= 1000) {
+        Serial.println(F("busy"));
+        lastBusyAt = millis();
+      }
+    }
+    digitalWrite(STEP_PINS[axis], HIGH);
+    delayMicroseconds(STEP_PULSE_US);
+    digitalWrite(STEP_PINS[axis], LOW);
+    nextStepAt += intervalUs;
+  }
+  return checkSwitch ? (switchHit(axis) == wantHit) : true;
+}
+
+bool homeAxis(uint8_t axis) {
+  bool toward = HOME_TOWARDS_POSITIVE[axis]; // direction that machine runs into switch
+  unsigned long pulloffSteps = (unsigned long)(HOME_PULLOFF * STEPS_PER_MM[axis]);
+  unsigned long maxSteps = (unsigned long)((MAX_TRAVEL_MM[axis] * 1.2f + HOME_PULLOFF) * STEPS_PER_MM[axis]);
+
+  // if already sitting on the switch, back away first
+  if (switchHit(axis) &&
+      !stepAxis(axis, !toward, pulloffSteps * 4, HOME_LOCATE, true, false)) {
+    return false;
+  }
+  //HOMING CYCLE
+  // Step1. quickly find the swithc during homing cycle
+    if (!stepAxis(axis, toward, maxSteps, HOME_SEEK_RATE, true, true)) {
+    return false;
+  }
+  // Step 2. back off slowly until switch releases
+  if (!stepAxis(axis, !toward, pulloffSteps * 4, HOME_LOCATE, true, false)) {
+    return false;
+  }
+  // Step3. approach again slowly to get accurate home point
+  if (!stepAxis(axis, toward, pulloffSteps *4, HOME_LOCATE, true, true)) {
+    return false;
+  }
+  // Step4. pull away from switch a fixed distance
+  stepAxis(axis, !toward, pulloffSteps, HOME_LOCATE, false, false);
+
+  // pulled off spot is the known position
+  positionSteps[axis] = HOME_TOWARDS_POSITIVE[axis] ? lround(MAX_TRAVEL_MM[axis] * STEPS_PER_MM[axis]) : 0;
+  return true;
+
+}
+
+// homing serial message
+void homeAll() {
+  setPenState(false);
+  if (!homeAxis(0) || !homeAxis(1)) {
+    reportError("Homing Failed");
+    return;
+  }
+  Serial.println(F("ok"));
+}
+
 void processLine(char *line) {
+  char *p = line;
+  while (isspace(*p)) {
+    ++p;
+  }
+  // command G28 will start homing cycle
+  if ((p[0] == 'G' || p[0] == 'g') && p[1] =='2' && p[2] == '8' && ! isdigit(p[3])) { 
+    homeAll();
+    return;
+  }
   ParsedLine parsed;
+  
   bool hasCommand;
   if (!parseLine(line, parsed, hasCommand)) {
     reportError("unsupported or malformed G-code");
@@ -338,6 +444,8 @@ void setup() {
 
   pinMode(ENABLE_PIN, OUTPUT);
   digitalWrite(ENABLE_PIN, HIGH);
+  pinMode(LIMIT_SWITCH_PINS[0], INPUT_PULLUP); // INPUT_PULLUP activates resistor in arduino chip to pull pin up to 5V to match NC wiring
+  pinMode(LIMIT_SWITCH_PINS[1], INPUT_PULLUP);
 
   for (uint8_t axis = 0; axis < 2; ++axis) {
     pinMode(STEP_PINS[axis], OUTPUT);

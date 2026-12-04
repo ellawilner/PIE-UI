@@ -37,6 +37,9 @@ class Screens:
         self.paused = False
         self.started = False
         self.homing_started_at = None
+        self.homing_state = "idle" # states : idle, running, done, failed
+        self.homing_error = ""
+        self.homed = False
         self.selected_design = None
         self.strokes = []
         self.current_stroke = None
@@ -215,37 +218,48 @@ class Screens:
     # HOMING SCREEN
 
     def homing_screen(self, screen, events):
-        if self.homing_started_at is None:
-            self.homing_started_at = pygame.time.get_ticks()
-        elapsed = pygame.time.get_ticks() - self.homing_started_at
-        done = elapsed >= 20000
+        running = self.homing_state == "running"
+        done = self.homing_state == "done"
+        failed = self.homing_state == "failed"
 
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
         center = self.width // 2
-        subtitle = "Your plotter is ready." if done else "The plotter is moving to its starting position."
+        if done:
+            subtitle = "Homing Complete! Device is ready"
+        elif failed:
+            subtitle = "Homing Failed"
+        else: 
+            subtitle = "Device is homing..."
         self.text_creator(screen, "Homing", center, 235, self.large_font, self.NAVY)
         self.text_creator(screen, subtitle, center, 300, self.small_font, self.MUTED)
 
         card = pygame.Rect(center - 320, 352, 640, 205)
         self.draw_card(screen, card)
-        self.text_creator(screen, "Done!" if done else "Please wait...",
-                          center, card.y + 58, self.medium_font,
-                          self.PURPLE if done else self.NAVY)
+        headline = "Done!" if done else ("Homing failed" if failed else "Please wait...")
+        headline_color = self.PURPLE if done else (self.PINK if failed else self.NAVY)
+        self.text_creator(screen, headline, center, card.y + 58,
+                          self.medium_font, headline_color)
+
         bar = pygame.Rect(card.x + 70, card.y + 112, card.width - 140, 10)
         pygame.draw.rect(screen, self.BORDER, bar, border_radius=5)
-        fill = bar.copy()
-        fill.width = max(0, int(bar.width * min(elapsed / 20000, 1)))
-        if fill.width:
-            pygame.draw.rect(screen, self.PURPLE, fill, border_radius=5)
+        if done:
+            pygame.draw.rect(screen, self.PURPLE, bar, border_radius=5)
+        elif running:
+            # the firmware doesn't report progress, so slide a block back and forth
+            t = (pygame.time.get_ticks() % 1600) / 1600
+            block = pygame.Rect(0, bar.y, 120, bar.height)
+            block.x = bar.x + int((bar.width - block.width) * (1 - abs(2 * t - 1)))
+            pygame.draw.rect(screen, self.PURPLE, block, border_radius=5)
 
-        button_text = "Back to Home" if done else "Cancel"
-        button_color = self.BLUE if done else self.PINK
-        if self.button_creator(screen, events, button_text, center, 650, 250, 58, button_color):
-            self.homing_started_at = None
+        if failed and self.homing_error:
+            self.text_creator(screen,self.homing_error, center, card.y + 160,
+                              self.tiny_font, self.PINK)
+
+        if self.button_creator(screen, events, "Back to Home", center, 650,
+                               250, 58, self.BLUE, enabled=not running):
             return "home"
         return None
-
     # DESIGN SELECTION SCREEN
 
     def select_design_screen(self, screen, events):

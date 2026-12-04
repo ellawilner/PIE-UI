@@ -16,13 +16,64 @@ class Game:
         self._stop_event = threading.Event()
         self._pause_event = threading.Event()
         self._pause_event.set()
+        self._arduino = None
+
+    def _worker_alive(self):
+        return self._serial_thread is not None and self._serial_thread.is_alive()
+
+    def _get_arduino(self):
+        # opens the port the first time only; opening resets the Uno
+        if self._arduino is None or not self._arduino.is_open:
+            self._arduino = serial.Serial(port=find_port(None), baudrate=9600, timeout=1)
+            time.sleep(2)
+        return self._arduino
+
+    def _drop_connection(self):
+        # closing now means the next use reopens the port, which resets the Arduino
+        self.screens.homed = False
+        if self._arduino is not None:
+            try:
+                self._arduino.close()
+            except serial.SerialException:
+                pass
+            self._arduino = None
+
+    def start_homing(self):
+        if self._worker_alive():
+            self.screens.homing_state = "failed"
+            self.screens.homing_error = "A job is still running."
+            return
+
+        self.screens.homing_state = "running"
+        self.screens.homing_error = ""
+        self.screens.homed = False
+
+        def run_homing():
+            try:
+                arduino = self._get_arduino()
+                arduino.reset_input_buffer()
+                send_gcode_lines(arduino, ["G28"], "homing", 0.05, True)
+                self.screens.homed = True
+                self.screens.homing_state = "done"
+            except Exception as exc:
+                self.screens.homing_error = str(exc)
+                self.screens.homing_state = "failed"
+                self._drop_connection()
+
+        self._serial_thread = threading.Thread(
+            target=run_homing, name="serial-homing", daemon=True
+        )
+        self._serial_thread.start()
 
     def start_job(self):
-        if self._serial_thread is not None and self._serial_thread.is_alive():
-            return
+       if self.worker_alive():
+        return
 
         if not self.screens.drawing_gcode:
             self.screens.job_error = "Draw a design or select a G-code drawing before starting."
+            return
+        if not self.screens.homed:
+            self.screens.job_error = "Home the machine first (Homing button)."
             return
 
         self._stop_event.clear()
@@ -34,11 +85,9 @@ class Game:
         commands = list(self.screens.drawing_gcode)
 
         def send_job():
-            arduino = None
             try:
-                port = find_port(None)
-                arduino = serial.Serial(port=port, baudrate=9600, timeout=1)
-                time.sleep(2)
+                arduino = self._get_arduino()
+                arduino.reset_input_buffer()
                 send_gcode_lines(
                     arduino,
                     commands,
@@ -48,14 +97,13 @@ class Game:
                     self._stop_event,
                     self._pause_event,
                 )
-            except (serial.SerialException, InterruptedError, RuntimeError, OSError) as exc:
-                if isinstance(exc, InterruptedError):
-                    self.screens.job_error = "Job stopped."
-                else:
-                    self.screens.job_error = str(exc)
+            except InterruptedError:
+                self.screens.job_error = "Job stopped. Home again before the next job."
+                self._drop_connection()
+            except Exception as exc:
+                self.screens.job_error = str(exc)
+                self._drop_connection()
             finally:
-                if arduino is not None:
-                    arduino.close()
                 self.screens.started = False
                 self.screens.paused = False
 
@@ -104,7 +152,7 @@ class Game:
                     current_screen = result
 
                     if result == "homing":
-                        self.screens.homing_started_at = pygame.time.get_ticks()
+                        self.start_homing()
                     elif result == "simulate":
                         self.screens.start_simulation()
                 elif result == "start_job":
@@ -145,6 +193,7 @@ class Game:
 
             pygame.display.flip()
             clock.tick(self._fps)
-
+        if self._arduino is not None:
+            self._arduino.close()
         pygame.quit()
 
