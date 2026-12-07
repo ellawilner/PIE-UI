@@ -562,14 +562,17 @@ class Screens:
                 ))
 
             first, last = cut_points[0], cut_points[-1]
+            #Sets z position for travel speeds
+            #G0 = rapid speed, set to tool up
+            #G1 = work speed, set tool down
             commands.append(
                 f"G0 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
             commands.append(
-                f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_DOWN_Z:.2f}"
+                f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.KNIFE_DOWN_Z:.2f}"
             )
             commands.extend(
-                f"G1 X{x:.2f} Y{y:.2f} Z{self.PEN_DOWN_Z:.2f}"
+                f"G1 X{x:.2f} Y{y:.2f} Z{self.KNIFE_DOWN_Z:.2f}"
                 for x, y in cut_points[1:]
             )
             commands.append(
