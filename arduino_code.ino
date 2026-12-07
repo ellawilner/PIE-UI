@@ -26,7 +26,7 @@ const uint8_t STEP_PULSE_US = 10;
 const int PEN_UP_ANGLE = 90;
 const int PEN_DOWN_ANGLE = 165;
 const uint16_t PEN_SETTLE_MS = 400;
-const int KNIFE_DOWN_ANGLE = 15;
+const int KNIFE_DOWN_ANGLE = 0;
 
 
 long positionSteps[2] = {0, 0};
@@ -271,13 +271,18 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   return true;
 }
 
-void setPenState(bool down) {
-  if (down == penIsDown) {
+void setToolState(uint8_t state) {
+  if ((state == 0 && !penIsDown && !knifeIsDown) ||
+      (state == 1 && penIsDown) ||
+      (state == 2 && knifeIsDown)) {
     return;
   }
-  penServo.write(down ? PEN_DOWN_ANGLE : PEN_UP_ANGLE);
+  int angle = state == 2 ? KNIFE_DOWN_ANGLE
+      : state == 1 ? PEN_DOWN_ANGLE : PEN_UP_ANGLE;
+  penServo.write(angle);
   delay(PEN_SETTLE_MS);
-  penIsDown = down;
+  penIsDown = state == 1;
+  knifeIsDown = state == 2;
 }
 
 bool switchHit(uint8_t axis) {
@@ -349,7 +354,7 @@ bool homeAxis(uint8_t axis) {
 
 // homing serial message
 void homeAll() {
-  setPenState(false);
+  setToolState(0);
   if (!homeAxis(0) || !homeAxis(1)) {
     reportError("Homing Failed");
     return;
@@ -402,18 +407,21 @@ void processLine(char *line) {
     }
   }
 
-  bool targetPenDown = penIsDown;
+  uint8_t currentToolZ = knifeIsDown ? 2 : penIsDown ? 1 : 0;
+  uint8_t targetToolZ = currentToolZ;
   if (parsed.hasAxis[2]) {
     float z = parsed.axisValueMm[2];
     if (!parsed.absoluteMode) {
-      z += penIsDown ? 1.0f : 0.0f;
+      z += currentToolZ;
     }
     if (fabs(z) < 0.001f) {
-      targetPenDown = false;
+      targetToolZ = 0;
     } else if (fabs(z - 1.0f) < 0.001f) {
-      targetPenDown = true;
+      targetToolZ = 1;
+    } else if (fabs(z - 2.0f) < 0.001f) {
+      targetToolZ = 2;
     } else {
-      reportError("Z must be 0 (pen up) or 1 (pen down)");
+      reportError("Z must be 0 (up), 1 (pen down), or 2 (knife down)");
       return;
     }
   }
@@ -422,7 +430,7 @@ void processLine(char *line) {
     return;
   }
 
-  setPenState(targetPenDown);
+  setToolState(targetToolZ);
   int nextMotionMode =
       parsed.hasMotionMode ? parsed.motionMode : motionMode;
   bool hasMovement = parsed.hasAxis[0] || parsed.hasAxis[1];

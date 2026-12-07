@@ -535,8 +535,8 @@ class Screens:
         center_y = (min(y_cut) + max(y_cut))/2
 
         # calculate outer border based on center of x and y points 
-        cut_width = max(max(x_cut) + min(x_cut), 1.0) # 1.0m keeps the border at least one mm so if drawing is a straigh line, width is not 0
-        cut_height =  max(max(y_cut) + min(y_cut), 1.0)
+        cut_width = max(max(x_cut) - min(x_cut), 1.0)
+        cut_height = max(max(y_cut) - min(y_cut), 1.0)
 
         # scale ratio for border size
         scale_x = (cut_width + 2 * self.OUTLINE_MARGIN) / cut_width
@@ -547,7 +547,7 @@ class Screens:
         for stroke in self.strokes:
             if not stroke:
                 continue
-            cut_points = []
+            stroke_cut_points = []
             for x_cut, y_cut in stroke:
                 mm_x = (x_cut - paper.left) / paper.width * self.PAPER_WIDTH_MM
                 mm_y = (y_cut - paper.top) / paper.height * self.PAPER_HEIGHT_MM
@@ -555,12 +555,12 @@ class Screens:
                 new_x = center_x + (mm_x - center_x) * scale_x # mm_x - center_x is point's distance from its center. multiply this by scale to make border, then add center back to put it in correct spot
                 new_y = center_y + (mm_y - center_y) * scale_y
 
-                cut_points.append((
+                stroke_cut_points.append((
                     round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2),
                     round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2),
                 ))
 
-            first, last = cut_points[0], cut_points[-1]
+            first, last = stroke_cut_points[0], stroke_cut_points[-1]
             #Sets z position for travel speeds
             #G0 = rapid speed, set to tool up
             #G1 = work speed, set tool down
@@ -572,13 +572,13 @@ class Screens:
             )
             commands.extend(
                 f"G1 X{x:.2f} Y{y:.2f} Z{self.KNIFE_DOWN_Z:.2f}"
-                for x, y in cut_points[1:]
+                for x, y in stroke_cut_points[1:]
             )
             commands.append(
                 f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-            commands.append("M2")
-            return commands
+        commands.append("M2")
+        return commands
             
 
        
