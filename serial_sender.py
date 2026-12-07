@@ -1,3 +1,5 @@
+"""Send G-code lines to the plotter Arduino over a serial connection."""
+
 import argparse
 import time
 import threading
@@ -8,10 +10,13 @@ import serial
 from serial.tools import list_ports
 
 DEFAULT_GCODE_FILE = Path(__file__).resolve().parent / "drawing.gcode"
+# The Arduino can report "busy" while a move is running. Each response resets
+# this idle timeout; it only expires if the Arduino stops responding entirely.
 ACK_IDLE_TIMEOUT = 5
 
 
 def find_port(requested_port: str | None) -> str:
+    """Use the requested serial port, or infer it when exactly one is available."""
     if requested_port:
         return requested_port
 
@@ -35,12 +40,15 @@ def send_command(
     wait_for_ack: bool,
     stop_event: threading.Event | None = None,
 ) -> None:
+    """Send one line and optionally wait until the Arduino acknowledges it."""
     if stop_event and stop_event.is_set():
         raise InterruptedError("G-code sending stopped.")
 
+    # Terminate each command with a newline and flush it to the serial device.
     arduino.write((command.strip() + "\n").encode("utf-8"))
     arduino.flush()
 
+    # Give the Arduino time to receive this command before sending another one.
     deadline = time.monotonic() + line_delay
     while time.monotonic() < deadline:
         if stop_event and stop_event.is_set():
@@ -50,6 +58,7 @@ def send_command(
     if not wait_for_ack:
         return
 
+    # "busy" indicates an ongoing move, not completion; wait for "ok" instead.
     deadline = time.monotonic() + ACK_IDLE_TIMEOUT
     while time.monotonic() < deadline:
         response = arduino.readline().decode("utf-8", errors="replace").strip()
@@ -72,6 +81,7 @@ def send_gcode(
     stop_event: threading.Event | None = None,
     pause_event: threading.Event | None = None,
 ) -> None:
+    """Read a G-code file and pass its lines to the shared sending routine."""
     send_gcode_lines(
         arduino,
         gcode_file.read_text(encoding="utf-8").splitlines(),
@@ -92,6 +102,7 @@ def send_gcode_lines(
     stop_event: threading.Event | None = None,
     pause_event: threading.Event | None = None,
 ) -> None:
+    """Send non-empty commands, respecting pause/stop requests and reporting line numbers."""
     commands = [command.strip() for command in commands if command.strip()]
     if not commands:
         raise RuntimeError(f"No G-code was found in {source_name}")
@@ -101,6 +112,7 @@ def send_gcode_lines(
         if stop_event and stop_event.is_set():
             raise InterruptedError("G-code sending stopped.")
         if pause_event:
+            # The event is set while sending is allowed and cleared to pause.
             while not pause_event.is_set():
                 if stop_event and stop_event.is_set():
                     raise InterruptedError("G-code sending stopped.")
@@ -119,6 +131,7 @@ def send_gcode_lines(
 
 
 def main() -> None:
+    """Parse command-line options, connect to the Arduino, and send the file."""
     parser = argparse.ArgumentParser(description="Send G-code to an Arduino.")
     parser.add_argument("--port", help="Serial port (for example, COM3)")
     parser.add_argument("--baudrate", type=int, default=9600)
@@ -171,6 +184,7 @@ def main() -> None:
             baudrate=args.baudrate,
             timeout=args.timeout,
         ) as arduino:
+            # Opening an Arduino serial port commonly resets the board.
             time.sleep(2)
             send_gcode(
                 arduino,
@@ -178,6 +192,7 @@ def main() -> None:
                 args.line_delay,
                 args.wait_for_ack,
             )
+    # Convert expected connection and protocol errors into a concise CLI error.
     except (serial.SerialException, TimeoutError, RuntimeError, OSError) as exc:
         raise SystemExit(f"Could not open or communicate with {port}: {exc}") from exc
 

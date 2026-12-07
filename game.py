@@ -66,11 +66,13 @@ class Game:
         self._serial_thread.start()
 
     def start_job(self):
-       if self.worker_alive():
-        return
+        if self._worker_alive():
+            return
 
         if not self.screens.drawing_gcode:
-            self.screens.job_error = "Draw a design or select a G-code drawing before starting."
+            self.screens.job_error = (
+                "Draw a design or select a G-code drawing before starting."
+            )
             return
         if not self.screens.homed:
             self.screens.job_error = "Home the machine first (Homing button)."

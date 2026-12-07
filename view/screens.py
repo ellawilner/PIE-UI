@@ -33,6 +33,9 @@ class Screens:
         PURPLE, BLUE, (146, 155, 133), (193, 142, 112),
         (164, 135, 168), (123, 148, 150), (196, 162, 117), (127, 136, 169)
     )
+    PRESET_DESIGNS = {
+        1: ("Small Circle", Path("presets") / "preset_1_circle.gcode"),
+    }
 
     def __init__(self, width, height):
         self.width = width
@@ -53,6 +56,7 @@ class Screens:
         self.job_message = ""
         self.simulation_clock = None
         self.job_error = ""
+        self.preset_error = ""
 
         pygame.font.init()
         self.large_font = pygame.font.SysFont("Segoe UI", 52, bold=True)
@@ -220,6 +224,35 @@ class Screens:
             output.write("\n".join(self.drawing_gcode) + "\n")
         return file_path
 
+    def load_selected_preset(self):
+        preset = self.PRESET_DESIGNS.get(self.selected_design)
+        if preset is None:
+            self.preset_error = "Select an available preset."
+            return False
+
+        preset_name, relative_path = preset
+        preset_path = Path(__file__).resolve().parent.parent / relative_path
+        try:
+            commands = [
+                line.strip()
+                for line in preset_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            GCodePreview(commands)
+        except (OSError, ValueError) as exc:
+            self.preset_error = f"Could not load {preset_name}: {exc}"
+            return False
+
+        if not commands:
+            self.preset_error = f"{preset_name} contains no G-code commands."
+            return False
+
+        self.drawing_gcode = commands
+        self.cut_gcode = []
+        self.preset_error = ""
+        self.job_error = ""
+        return True
+
     # HOMING SCREEN
 
     def homing_screen(self, screen, events):
@@ -284,22 +317,48 @@ class Screens:
                 start_y + row * (card_height + gap),
                 card_width, card_height
             )
-            selected = self.selected_design == index + 1
+            design_number = index + 1
+            preset = self.PRESET_DESIGNS.get(design_number)
+            selected = self.selected_design == design_number
             self.draw_card(screen, card, selected)
-            pygame.draw.circle(screen, color, (card.centerx, card.y + 62), 23)
-            pygame.draw.circle(screen, self.SURFACE, (card.centerx, card.y + 62), 9)
-            self.text_creator(screen, "Design %d" % (index + 1),
-                              card.centerx, card.y + 130, self.medium_font, self.NAVY)
-            self.text_creator(screen, "PLACEHOLDER", card.centerx, card.y + 169,
-                              self.tiny_font, self.MUTED)
+            if preset:
+                pygame.draw.circle(
+                    screen, color, card.center, 60, width=5
+                )
+            else:
+                self.text_creator(
+                    screen,
+                    "Design %d" % design_number,
+                    card.centerx,
+                    card.y + 130,
+                    self.medium_font,
+                    self.MUTED,
+                )
+                self.text_creator(
+                    screen, "Coming soon", card.centerx, card.y + 169,
+                    self.tiny_font, self.MUTED
+                )
 
             for event in events:
-                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and card.collidepoint(event.pos):
-                    self.selected_design = index + 1
+                if (
+                    preset
+                    and event.type == pygame.MOUSEBUTTONDOWN
+                    and event.button == 1
+                    and card.collidepoint(event.pos)
+                ):
+                    self.selected_design = design_number
+                    self.preset_error = ""
 
         if self.button_creator(screen, events, "Confirm", center, self.height - 150,
                                250, 58, self.BLUE) and self.selected_design is not None:
+            if not self.load_selected_preset():
+                return None
             return "home"
+        if self.preset_error:
+            self.text_creator(
+                screen, self.preset_error, center, self.height - 202,
+                self.tiny_font, self.PINK
+            )
         return None
 
     # DRAWING SCREEN
