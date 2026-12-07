@@ -1,4 +1,5 @@
 from pathlib import Path
+import math
 
 import pygame
 
@@ -24,8 +25,10 @@ class Screens:
     BORDER = (229, 222, 210)
     PAPER_WIDTH_MM = GCODE_PAPER_WIDTH_MM
     PAPER_HEIGHT_MM = GCODE_PAPER_HEIGHT_MM
-    PEN_UP_Z = 0
-    PEN_DOWN_Z = 1
+    PEN_UP_Z = 0 # both pen and knife up 
+    PEN_DOWN_Z = 1  
+    KNIFE_DOWN_Z = 2 
+    OUTLINE_MARGIN = 3.0 # white outline around sticker, adjust if needed
     DESIGN_COLORS = (
         PURPLE, BLUE, (146, 155, 133), (193, 142, 112),
         (164, 135, 168), (123, 148, 150), (196, 162, 117), (127, 136, 169)
@@ -45,7 +48,9 @@ class Screens:
         self.current_stroke = None
         self.is_drawing = False
         self.drawing_gcode = []
+        self.cut_gcode = []
         self.gcode_preview = None
+        self.job_message = ""
         self.simulation_clock = None
         self.job_error = ""
 
@@ -338,6 +343,7 @@ class Screens:
             self.is_drawing = False
             self.current_stroke = None
             self.drawing_gcode = []
+            self.cut_gcode = []
             self.strokes = []
 
         if self.button_creator(screen, events, "Confirm Drawing", center + 160,
@@ -345,6 +351,7 @@ class Screens:
             self.is_drawing = False
             self.current_stroke = None
             self.drawing_gcode = self.convert_to_gcode(paper)
+            self.cut_gcode = self.convert_to_cut_gcode(paper)
             self.save_gcode()
             return "home"
 
@@ -448,3 +455,69 @@ class Screens:
             )
         commands.append("M2")
         return commands
+
+    def convert_to_cut_gcode(self, paper):
+        # all strokes go into one list for outline tracing
+        cut_points = [
+             (
+              round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM),
+              round((y - paper.top) / paper.height * self.PAPER_HEIGHT_MM),
+             )
+            for stroke in self.strokes
+            for x, y in stroke
+             ]
+        if not cut_points: 
+            return []
+
+        x_cut = [p[0] for p in cut_points]
+        y_cut = [p[1] for p in cut_points]
+
+        # find min and max of x and y values
+        center_x = (min(x_cut) + max(x_cut))/2
+        center_y = (min(y_cut) + max(y_cut))/2
+
+        # calculate outer border based on center of x and y points 
+        cut_width = max(max(x_cut) + min(x_cut), 1.0) # 1.0m keeps the border at least one mm so if drawing is a straigh line, width is not 0
+        cut_height =  max(max(y_cut) + min(y_cut), 1.0)
+
+        # scale ratio for border size
+        scale_x = (cut_width + 2 * self.OUTLINE_MARGIN) / cut_width
+        scale_y = (cut_height + 2 * self.OUTLINE_MARGIN) / cut_height
+
+        commands = ["G21", "G90"]
+
+        for stroke in self.strokes:
+            if not stroke:
+                continue
+            cut_points = []
+            for x_cut, y_cut in stroke:
+                mm_x = (x_cut - paper.left) / paper.width * self.PAPER_WIDTH_MM
+                mm_y = (y_cut - paper.top) / paper.height * self.PAPER_HEIGHT_MM
+                # scale point away from center
+                new_x = center_x + (mm_x - center_x) * scale_x # mm_x - center_x is point's distance from its center. multiply this by scale to make border, then add center back to put it in correct spot
+                new_y = center_y + (mm_y - center_y) * scale_y
+
+                cut_points.append((
+                    round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2),
+                    round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2),
+                ))
+
+            first, last = cut_points[0], cut_points[-1]
+            commands.append(
+                f"G0 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_UP_Z:.2f}"
+            )
+            commands.append(
+                f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_DOWN_Z:.2f}"
+            )
+            commands.extend(
+                f"G1 X{x:.2f} Y{y:.2f} Z{self.PEN_DOWN_Z:.2f}"
+                for x, y in cut_points[1:]
+            )
+            commands.append(
+                f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
+            )
+            commands.append("M2")
+            return commands
+            
+
+       

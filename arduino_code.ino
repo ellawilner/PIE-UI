@@ -26,6 +26,8 @@ const uint8_t STEP_PULSE_US = 10;
 const int PEN_UP_ANGLE = 90;
 const int PEN_DOWN_ANGLE = 165;
 const uint16_t PEN_SETTLE_MS = 400;
+const int KNIFE_DOWN_ANGLE = 15;
+
 
 long positionSteps[2] = {0, 0};
 bool absoluteMode = true;
@@ -33,6 +35,7 @@ float unitScale = 1.0f;
 float feedRateMmMin = 500.0f;
 int motionMode = 1;
 bool penIsDown = false;
+bool knifeIsDown = false;
 
 Servo penServo;
 

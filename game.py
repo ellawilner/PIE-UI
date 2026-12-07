@@ -128,7 +128,7 @@ class Game:
         pygame.init()
 
         screen = pygame.display.set_mode(self._resolution)
-        pygame.display.set_caption("Sticker-WHAT?")
+        pygame.display.set_caption("Sticker;WHAT?")
 
         clock = pygame.time.Clock()
         running = True
