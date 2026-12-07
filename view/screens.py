@@ -512,7 +512,6 @@ class Screens:
             commands.append(
                 f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-        commands.append("M2")
         return commands
 
     def convert_to_cut_gcode(self, paper):
