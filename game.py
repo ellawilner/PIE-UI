@@ -83,9 +83,10 @@ class Game:
         self.screens.started = True
         self.screens.paused = False
         self.screens.job_error = ""
-
-        commands = list(self.screens.drawing_gcode) #pulls Gcode pen commands for arduino 
+        commandsPen = list(self.screens.drawing_gcode) #pulls Gcode pen commands for arduino 
         commandsCut = list(self.screens.cut_gcode) #pulls Gcode cut commands for arduino
+        commands = commandsPen + commandsCut #combines pen and cut commands into one job
+      
 
         def send_job(): #sends pen Gcode to arduino
             try:
@@ -94,29 +95,6 @@ class Game:
                 send_gcode_lines(
                     arduino,
                     commands,
-                    "current drawing",
-                    0.05,
-                    True,
-                    self._stop_event,
-                    self._pause_event,
-                )
-            except InterruptedError:
-                self.screens.job_error = "Job stopped. Home again before the next job."
-                self._drop_connection()
-            except Exception as exc:
-                self.screens.job_error = str(exc)
-                self._drop_connection()
-            finally:
-                self.screens.started = False
-                self.screens.paused = False
-
-         def send_cut_job(): #sends Gcode cut commands to arduino
-            try:
-                arduino = self._get_arduino()
-                arduino.reset_input_buffer()
-                send_gcode_lines(
-                    arduino,
-                    commandsCut,
                     "current drawing",
                     0.05,
                     True,
