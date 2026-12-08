@@ -91,6 +91,7 @@ class Game:
                 count += 1
                 if count == 2:
                     commandsCut = commandsCut[: index]
+                    commandsCut.append("M2")
                     break
         commands = commandsPen + commandsCut #combines pen and cut commands into one job
       
