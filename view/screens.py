@@ -28,14 +28,26 @@ class Screens:
     PEN_UP_Z = 0 # both pen and knife up 
     PEN_DOWN_Z = 1  
     KNIFE_DOWN_Z = 2 
+    KNIFE_X_OFFSET = 43.5 # knife offet from pen (in mm)
+    KNIFE_Y_OFFSET = 0 # add knife y axis if necessary
     OUTLINE_MARGIN = 3.0 # white outline around sticker, adjust if needed
+   
+
     DESIGN_COLORS = (
         PURPLE, BLUE, (146, 155, 133), (193, 142, 112),
         (164, 135, 168), (123, 148, 150), (196, 162, 117), (127, 136, 169)
     )
     PRESET_DESIGNS = {
         1: ("Small Circle", Path("presets") / "preset_1_circle.gcode"),
+        2: ("Snowflake", Path("presets") / "preset_2_snowflake.gcode"),
+        
     }
+
+    # area to avoid clamp (rectangles in mm)
+    CLAMP_AREA = [
+        (75, 30, 120, 60), # y+ x+ clamp X
+    ]
+
 
     def __init__(self, width, height):
         self.width = width
@@ -71,7 +83,7 @@ class Screens:
     def draw_header(self, screen):
         pygame.draw.rect(screen, self.SURFACE, (0, 0, self.width, 72))
         pygame.draw.line(screen, self.BORDER, (0, 71), (self.width, 71))
-        self.text_creator(screen, "Sticker-WHAT?", 150, 36, self.medium_font, self.NAVY)
+        self.text_creator(screen, "Sticker;WHAT?", 150, 36, self.medium_font, self.NAVY)
 
         status = "JOB PAUSED" if self.paused else (
             "JOB IN PROGRESS" if self.started else (
@@ -223,6 +235,7 @@ class Screens:
         with file_path.open("w", encoding="utf-8", newline="\n") as output:
             output.write("\n".join(self.drawing_gcode) + "\n")
         return file_path
+
 
     def load_selected_preset(self):
         preset = self.PRESET_DESIGNS.get(self.selected_design)
@@ -556,9 +569,10 @@ class Screens:
                 new_y = center_y + (mm_y - center_y) * scale_y
 
                 stroke_cut_points.append((
-                    round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2),
+                    round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2) + self.KNIFE_X_OFFSET,
                     round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2),
                 ))
+
 
             first, last = stroke_cut_points[0], stroke_cut_points[-1]
             #Sets z position for travel speeds

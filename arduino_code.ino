@@ -11,11 +11,12 @@ const uint8_t PEN_SERVO_PIN = 11;
 const uint8_t LIMIT_SWITCH_PINS[2] = {9,10}; // x and y limit switches wired to pin 9,10
 const uint8_t LIMIT_PRESSED = HIGH; // switches wired as normally-closed, pressed or wire disconnected = HIGH
 const bool HOME_TOWARDS_POSITIVE[2] = {false, false}; // homing siwtches at + end/0 end
-const float HOME_SEEK_RATE = 500.0f; // mm/m speed search towards homing switch (adjust if needed)
-const float HOME_LOCATE = 300.0f; // slow approach for more accuracy 
+const float HOME_SEEK_RATE = 850.0f; // mm/m speed search towards homing switch (adjust if needed)
+const bool INVERT_DIRECTION[2] = {true, true}; // invert direction for homing with new TMC2208 drivers
+const float HOME_LOCATE = 400.0f; // slow approach for more accuracy 
 const float HOME_PULLOFF = 2.0f; // distance to back off after hitting switch
 
-const float STEPS_PER_MM[2] = {29.629629f, 35.555556f};
+const float STEPS_PER_MM[2] = {42.33f, 40.40f};
 const float MAX_TRAVEL_MM[2] = {200.0f, 300.0f};
 const float ACCELERATION_MM_SEC2[2] = {40.0f, 40.0f};
 const float MIN_FEED_MM_MIN = 10.0f;
@@ -26,10 +27,13 @@ const uint8_t STEP_PULSE_US = 10;
 const int PEN_UP_ANGLE = 90;
 const int PEN_DOWN_ANGLE = 165;
 const uint16_t PEN_SETTLE_MS = 400;
+const uint32_t IDLE_DISABLE_MS = 5000; // drivers switch off after waitng this long with no commands
 const int KNIFE_DOWN_ANGLE = 0;
 
 
 long positionSteps[2] = {0, 0};
+uint32_t lastActiveAt = 0;
+bool motorDriversOn = false;
 bool absoluteMode = true;
 float unitScale = 1.0f;
 float feedRateMmMin = 500.0f;
@@ -57,6 +61,11 @@ struct ParsedLine {
 void reportError(const char *message) {
   Serial.print(F("error: "));
   Serial.println(message);
+}
+
+void enableDrivers() {
+  digitalWrite(ENABLE_PIN, LOW);
+  motorDriversOn = true;
 }
 
 void removeComments(char *line) {
@@ -165,6 +174,10 @@ bool targetInTravel(const long targetSteps[2]) {
   return true;
 }
 
+void setDirection(uint8_t axis, bool positive) {
+  digitalWrite(DIRECTION_PINS[axis], (positive != INVERT_DIRECTION[axis]) ? HIGH : LOW);
+}
+
 bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
   long deltaSteps[2];
   unsigned long axisSteps[2];
@@ -203,9 +216,9 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
       (rapid ? MAX_FEED_MM_MIN : feedMmMin) / 60.0;
   double distancePerStepMm = pathLengthMm / masterSteps;
 
-  digitalWrite(ENABLE_PIN, LOW);
+  enableDrivers();
   for (uint8_t axis = 0; axis < 2; ++axis) {
-    digitalWrite(DIRECTION_PINS[axis], deltaSteps[axis] >= 0 ? HIGH : LOW);
+    setDirection(axis, deltaSteps[axis] >= 0);
   }
   delayMicroseconds(5);
 
@@ -269,6 +282,7 @@ bool moveTo(const long targetSteps[2], float feedMmMin, bool rapid) {
     positionSteps[axis] = targetSteps[axis];
   }
   return true;
+
 }
 
 void setToolState(uint8_t state) {
@@ -294,8 +308,8 @@ bool switchHit(uint8_t axis) {
 // (if checkSwitch), or after maxSteps[axis] steps. Returns false if an axis ran out
 // of steps while still waiting for its switch.
 bool stepAxis(uint8_t axis, bool positive, unsigned long maxSteps, float feedMmMin, bool checkSwitch, bool wantHit) {
-  digitalWrite(ENABLE_PIN, LOW);
-  digitalWrite(DIRECTION_PINS[axis], positive ? HIGH : LOW);
+  enableDrivers();
+  setDirection(axis, positive);
   delayMicroseconds(5); 
 
   uint32_t intervalUs = (uint32_t)(60000000.0f / (feedMmMin * STEPS_PER_MM[axis]));
@@ -479,6 +493,7 @@ void loop() {
       } else {
         inputLine[inputLength] = '\0';
         processLine(inputLine);
+        lastActiveAt = millis();
       }
       inputLength = 0;
       inputOverflow = false;
@@ -489,5 +504,11 @@ void loop() {
         inputOverflow = true;
       }
     }
+      }
+
+  // standby
+  if (motorDriversOn && (uint32_t)(millis() - lastActiveAt) >= IDLE_DISABLE_MS) {
+    digitalWrite(ENABLE_PIN, HIGH);   // no current to the motors
+    motorDriversOn = false;
   }
 }
