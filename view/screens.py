@@ -29,7 +29,7 @@ class Screens:
     PEN_DOWN_Z = 1  
     KNIFE_DOWN_Z = 2 
     KNIFE_X_OFFSET = 43.5 # knife offet from pen (in mm)
-    KNIFE_Y_OFFSET = 0 # add knife y axis if necessary
+    KNIFE_Y_OFFSET = 3.175 # add knife y axis if necessary
     OUTLINE_MARGIN = 3.0 # white outline around sticker, adjust if needed
    
 
@@ -566,7 +566,7 @@ class Screens:
 
                 stroke_cut_points.append((
                     round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2) + self.KNIFE_X_OFFSET,
-                    round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2),
+                    round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2) + self.KNIFE_Y_OFFSET,
                 ))
 
 
