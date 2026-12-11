@@ -83,19 +83,8 @@ class Game:
         self.screens.started = True
         self.screens.paused = False
         self.screens.job_error = ""
-        commandsPen = list(self.screens.drawing_gcode) #pulls Gcode pen commands for arduino 
-        commandsCut = list(self.screens.cut_gcode) #pulls Gcode cut commands for arduino
-        count = 0
-        for index, command in enumerate(commandsCut): #cuts commandsCut list so that only the boundary(first stroke) of the drawing is cut
-            if command == "G0":
-                count += 1
-                if count == 2:
-                    commandsCut = commandsCut[: index]
-                    commandsCut.append("M2")
-                    break
-        commands = commandsPen + commandsCut #combines pen and cut commands into one job
-      
-
+        commands = list(self.screens.drawing_gcode) #pulls Gcode pen commands for arduino 
+    
         def send_job(): #sends pen Gcode to arduino
             try:
                 arduino = self._get_arduino()

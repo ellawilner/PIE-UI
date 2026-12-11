@@ -423,7 +423,6 @@ class Screens:
             self.is_drawing = False
             self.current_stroke = None
             self.drawing_gcode = self.convert_to_gcode(paper)
-            self.cut_gcode = self.convert_to_cut_gcode(paper)
             self.save_gcode()
             return "home"
 
@@ -500,7 +499,7 @@ class Screens:
     # DRAWING CONVERSION
 
     def convert_to_gcode(self, paper):
-        commands = ["G21", "G90"]
+        commands1 = ["G21", "G90"]
         for stroke in self.strokes:
             if not stroke:
                 continue
@@ -512,23 +511,20 @@ class Screens:
                 for x, y in stroke
             ]
             first, last = points[0], points[-1]
-            commands.append(
+            commands1.append(
                 f"G0 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-            commands.append(
+            commands1.append(
                 f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_DOWN_Z:.2f}"
             )
-            commands.extend(
+            commands1.extend(
                 f"G1 X{x:.2f} Y{y:.2f} Z{self.PEN_DOWN_Z:.2f}"
                 for x, y in points[1:]
             )
-            commands.append(
+            commands1.append(
                 f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-        return commands
 
-    def convert_to_cut_gcode(self, paper):
-        # all strokes go into one list for outline tracing
         cut_points = [
              (
               round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM),
@@ -555,7 +551,7 @@ class Screens:
         scale_x = (cut_width + 2 * self.OUTLINE_MARGIN) / cut_width
         scale_y = (cut_height + 2 * self.OUTLINE_MARGIN) / cut_height
 
-        commands = ["G21", "G90"]
+        commands2 = ["G21", "G90"]
 
         for stroke in self.strokes:
             if not stroke:
@@ -578,20 +574,31 @@ class Screens:
             #Sets z position for travel speeds
             #G0 = rapid speed, set to tool up
             #G1 = work speed, set tool down
-            commands.append(
+            commands2.append(
                 f"G0 X{first[0]:.2f} Y{first[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-            commands.append(
+            commands2.append(
                 f"G1 X{first[0]:.2f} Y{first[1]:.2f} Z{self.KNIFE_DOWN_Z:.2f}"
             )
-            commands.extend(
+            commands2.extend(
                 f"G1 X{x:.2f} Y{y:.2f} Z{self.KNIFE_DOWN_Z:.2f}"
                 for x, y in stroke_cut_points[1:]
             )
-            commands.append(
+            commands2.append(
                 f"G0 X{last[0]:.2f} Y{last[1]:.2f} Z{self.PEN_UP_Z:.2f}"
             )
-        commands.append("M2")
+        count = 0
+        for index, command in enumerate(commands2): #cuts commandsCut list so that only the boundary(first stroke) of the drawing is cut
+            if "G0" in command:
+                count += 1
+                if count == 2:
+                    commands2 = commands2[:index]
+                    break
+        print("commands")
+        print(commands2)    
+        commands2.append("M2")
+        
+        commands = commands1 + commands2
         return commands
             
 
