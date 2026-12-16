@@ -5,12 +5,13 @@ import pygame
 
 from view.gcode_preview import (
     GCodePreview,
-    PAPER_HEIGHT_MM as GCODE_PAPER_HEIGHT_MM,
-    PAPER_WIDTH_MM as GCODE_PAPER_WIDTH_MM,
+    PAPER_HEIGHT_MM as GCODE_PAPER_HEIGHT_MM, 
+    PAPER_WIDTH_MM as GCODE_PAPER_WIDTH_MM, 
 )
 
 
 class Screens:
+    paper_scale = 0.6 #scales paper width and height to preserve limits
     NAVY = (42, 44, 50)
     IVORY = (250, 247, 238)
     LAVENDER = (187, 166, 195)
@@ -23,14 +24,15 @@ class Screens:
     SURFACE = (255, 252, 244)
     MUTED = (125, 126, 132)
     BORDER = (229, 222, 210)
-    PAPER_WIDTH_MM = GCODE_PAPER_WIDTH_MM
-    PAPER_HEIGHT_MM = GCODE_PAPER_HEIGHT_MM
+    PAPER_WIDTH_MM = GCODE_PAPER_WIDTH_MM * paper_scale
+    PAPER_HEIGHT_MM = GCODE_PAPER_HEIGHT_MM * paper_scale
     PEN_UP_Z = 0 # both pen and knife up 
     PEN_DOWN_Z = 1  
     KNIFE_DOWN_Z = 2 
     KNIFE_X_OFFSET = 43.5 # knife offet from pen (in mm)
-    KNIFE_Y_OFFSET = 3.175 # add knife y axis if necessary
+    KNIFE_Y_OFFSET = 0 # add knife y axis if necessary
     OUTLINE_MARGIN = 3.0 # white outline around sticker, adjust if needed
+    POINT_OFFSET = 55 # offsets start for knife clearance
    
 
     DESIGN_COLORS = (
@@ -505,8 +507,8 @@ class Screens:
                 continue
             points = [
                 (
-                    round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM, 2),
-                    round((y - paper.top) / paper.height * self.PAPER_HEIGHT_MM, 2),
+                    round((x - paper.left) / paper.width * self.PAPER_WIDTH_MM, 2)+self.POINT_OFFSET,
+                    round((y - paper.top) / paper.height * self.PAPER_HEIGHT_MM, 2)+self.POINT_OFFSET,
                 )
                 for x, y in stroke
             ]
@@ -566,7 +568,7 @@ class Screens:
 
                 stroke_cut_points.append((
                     round(min(max(new_x, 0.0), self.PAPER_WIDTH_MM), 2) + self.KNIFE_X_OFFSET,
-                    round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2) + self.KNIFE_Y_OFFSET,
+                    round(min(max(new_y, 0.0), self.PAPER_HEIGHT_MM), 2),
                 ))
 
 
