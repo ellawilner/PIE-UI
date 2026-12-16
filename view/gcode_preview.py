@@ -2,10 +2,10 @@ import math
 import re
 
 import pygame
-
-
-PAPER_WIDTH_MM = 200
-PAPER_HEIGHT_MM = 278
+#paper_scale = 0.5 #scales paper width and height to preserve limits
+PAPER_WIDTH_MM = 200 #* paper_scale
+PAPER_HEIGHT_MM = 278 # paper_scale
+PREVIEW_OFFSET = 50 # offsets start for knife clearance
 ANIMATION_SPEED_MM_S = 100
 WORD_PATTERN = re.compile(r"([A-Z])\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))")
 
@@ -17,6 +17,7 @@ TOOL_UP = (72, 131, 171)
 TOOL_DOWN = (198, 83, 91)
 MUTED = (125, 126, 132)
 BORDER = (229, 222, 210)
+
 
 
 def parse_gcode(source):
@@ -85,8 +86,8 @@ def segment_duration(start, end):
 
 def paper_position(paper_rect, x, y):
     return (
-        round(paper_rect.left + x / PAPER_WIDTH_MM * paper_rect.width),
-        round(paper_rect.top + y / PAPER_HEIGHT_MM * paper_rect.height),
+        round(paper_rect.left + x / PAPER_WIDTH_MM * paper_rect.width) + 0.5*PREVIEW_OFFSET,
+        round(paper_rect.top + y / PAPER_HEIGHT_MM * paper_rect.height) + 0.5*PREVIEW_OFFSET,
     )
 
 
