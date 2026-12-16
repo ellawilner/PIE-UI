@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker-Cutter | Principles of Integrated Engineering</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
+</head>
+<body>
+
+  <header>
+    <img class="header-banner" src="Design Assets/Header.png" alt="Sticker-What">
+    <nav>
+      <ul>
+        <li><a href="#homepage">Homepage</a></li>
+        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
+        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#mechanical">Mechanical</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+
+<section id="homepage">
+    <h1>Sticker-Cutter</h1>
+    <h2>Homepage</h2>
+    <blockquote>Turn your doodles into something tangible!</blockquote>
+    
+    <h3>Team Members</h3>
+    <ul>
+        <li><strong>Ella Wilner</strong> - Software Specialist</li>
+        <li><strong>Jenny Vo</strong> - Software, Electrical, Specialist</li>
+        <li><strong>Liam Smith</strong> - Software, Electrical, Specialist</li>
+        <li><strong>Bennet MacPhee</strong> - Mechanical Specialist, Project Manager</li>
+        <li><strong>Eiley Shat</strong> - Mechanical Specialist</li>
+    </ul>
+
+    <h3>Project Summary</h3>
+    <p>The Sticker-Cutter is a device designed to help users create stickers from preset designs or custom drawings. Navigate our custom UI to choose a sticker, and watch as the machine draws and cuts it out for you.</p>
+
+    <h3>Final Product Image</h3>
+    <div class="image-container">
+        <img src="Design Assets/final_product.png" alt="Sticker-Cutter final product">
+    </div>
+</section>
+
+<hr>
+
+<section id="budget-breakdown">
+    <h2>Budget Breakdown</h2>
+
+    <h3>Overview</h3>
+    <p>Summary of how our $250 budget was allocated.</p>
+
+    <h3>Table of Components</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Description</th>
+                <th>Link</th>
+                <th>Unit Cost</th>
+                <th>Units</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Arduino Uno R3</td>
+                <td>Embedded microcontroller system board</td>
+                <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td>
+                <td>$19.34</td>
+                <td>1</td>
+                <td>$19.34</td>
+            </tr>
+            <tr>
+                <td>CNC Shield</td>
+                <td>Motorshield extension board</td>
+                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
+                <td>$7.99</td>
+                <td>1</td>
+                <td>$7.99</td>
+            </tr>
+            <tr>
+                <td>CNC Driver</td>
+                <td>&mdash;</td>
+                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
+                <td>$7.99</td>
+                <td>1</td>
+                <td>$7.99</td>
+            </tr>
+            <tr>
+                <td>A4988 Stepper Motor Drivers</td>
+                <td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink</td>
+                <td><a href="https://www.amazon.com/dp/B07VFNZ6MY">Amazon</a></td>
+                <td>$2.04</td>
+                <td>2</td>
+                <td>$4.08</td>
+            </tr>
+            <tr>
+                <td>Limit Switch</td>
+                <td>KW4-3Z-3 Micro Limit Switch Lever Type</td>
+                <td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB3VVFTR/">Amazon</a></td>
+                <td>$1.12</td>
+                <td>2</td>
+                <td>$2.24</td>
+            </tr>
+            <tr>
+                <td>Nema 17 Stepper Motor</td>
+                <td>42-48mm body, 1.7A stepper motor</td>
+                <td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a></td>
+                <td>$13.29</td>
+                <td>2</td>
+                <td>$26.58</td>
+            </tr>
+            <tr>
+                <td>Servo Motor</td>
+                <td>Vigor metal geared</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>12V Power Supply</td>
+                <td>&mdash;</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Arduino UNO</td>
+                <td>&mdash;</td>
+                <td>PIE/Robo Lab</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Linear Bearing</td>
+                <td>For 8mm bar</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>8</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Spring</td>
+                <td>0.25 x 1 inch</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Linear Slide</td>
+                <td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td>
+                <td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td>
+                <td>$19.09</td>
+                <td>1</td>
+                <td>$19.09</td>
+            </tr>
+            <tr>
+                <td>Sharpie</td>
+                <td>Black felt tip</td>
+                <td>Floor</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Brass Pinion Gear</td>
+                <td>32 Pitch, 16 Tooth</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Straight Gear Rack</td>
+                <td>32 Pitch, 6 inches long</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2)</td>
+                <td>M2 x 10mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>6</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2)</td>
+                <td>M2 x 16mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>8</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2.5)</td>
+                <td>M2.5 x 8mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2.5)</td>
+                <td>M2.5 x 12mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M3)</td>
+                <td>M3 x 16mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M4)</td>
+                <td>M4 x 8mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+        </tbody>
+    </table>
+    <p><strong>Total Known Cost: $87.31</strong></p>
+
+</section>
+
+<hr>
+
+<section id="data-energy-flow">
+  <h2>Data and Energy Flow</h2>
+
+  <h3>Data and Energy Flow Diagram</h3>
+  <img src="SystemArchitectureImages\SoftwareArchitecture.jpg" alt="Data and Energy Flow Diagram">
+
+  <h3>Explanation</h3>
+  <p>
+      The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.
+  </p>
+</section>
+
+<hr>
+
+<section id="software">
+    <h2>Evolution of the Code</h2>
+    
+    <ol>
+        <li>
+            <strong>Initial Logic:</strong>
+            <ul>
+                <li>The first iteration of our code was primarily driven by a UGS software, which allowed us to test base functionality of the motors and establish early calibration. However, because this was a pre-established sensor, we did not have full control over the code, a key factor driving our ultimate decision to pivot.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Second Iteration:</strong>
+            <ul>
+                <li>We pivoted to a custom Python-based control system to gain more precise control over CNC operations and implement a proper user interface. This gave us more freedom to set preset designs and enable custom drawings. Additionally, using Python and Git allowed us to work in conjunction far more efficiently than with the previous method.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Final Iteration:</strong>
+            <ul>
+                <li>The final iteration of our code focused on refining the user interface and improving the overall performance of the CNC control system. This included adding page boundaries to keep the pen on the paper, further calibration for more consistent cutting, and interface tweaks for a smoother user experience.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Final Code Design Elements</h3>
+    <p><strong>Code Repository:</strong> <a href="https://github.com/ellawilner/PIE-UI.git">GitHub Link</a></p>
+</section>
+
+<hr>
+
+<section id="electrical">
+    <h2>System Diagrams</h2>
+    <h3>Electrical</h3>
+    <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
+    <div class="electrical-diagram">
+      <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
+    </div>
+    <h3 id="mechanical">Mechanical</h3>
+    <p>These diagrams show the mechanical design and layout of the sticker-cutter, with detailed CAD of key parts.</p>
+    <div class="mechanical-gallery">
+      <div class="image-container">
+        <img src="SystemArchitectureImages/BennettMechArchitecture.jpg" alt="Mechanical design architecture diagram 1">
+      </div>
+      <div class="image-container">
+        <img src="SystemArchitectureImages/EileyMechArchitecture.jpg" alt="Mechanical design architecture diagram 2">
+      </div>
+    </div>
+</section>
+
+<hr>
+
+<section id="prototype">
+    <h2>Prototype</h2>
+       
+    <h3>Key Features</h3>
+    <ul>
+      <li>Gantry System</li>
+      <li>Pen Holder</li>
+      <li>Knife Attachment</li>
+      <li>Paper Securing Mechanism</li>
+    </ul>
+
+    <h3>Prototype Gallery</h3>
+    <div class="image-container prototype-gallery">
+      <img src="Photos/d2e86002-9934-42c0-83fb-85ee150b7dbe.jpg" alt="Prototype photo 1">
+      <img src="Photos/b5223be9-3491-4997-bcc1-13696803e043.jpg" alt="Prototype photo 2">
+      <img src="Photos/93b6c0b3-a165-441e-a252-9390df924eeb.jpg" alt="Prototype photo 3">
+      <img src="Photos/76246949-eab1-45d6-8c06-23d5ff5ae4ce.jpg" alt="Prototype photo 4">
+    </div>
+  
+  </section>
+  
+
+</body>
+</html>
