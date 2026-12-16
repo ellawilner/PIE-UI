@@ -2,10 +2,10 @@ import math
 import re
 
 import pygame
-
-PAPER_WIDTH_MM = 200
-PAPER_HEIGHT_MM = 278
-PREVIEW_OFFSET = 0  # pixel nudge for the whole preview; knife clearance is already added in the G-code (POINT_OFFSET in screens.py)
+#paper_scale = 0.5 #scales paper width and height to preserve limits
+PAPER_WIDTH_MM = 200 #* paper_scale
+PAPER_HEIGHT_MM = 278 # paper_scale
+PREVIEW_OFFSET = 50 # offsets start for knife clearance
 ANIMATION_SPEED_MM_S = 100
 WORD_PATTERN = re.compile(r"([A-Z])\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))")
 KNIFE_X_OFFSET = -43.5  # the carriage goes to the cut position plus this
@@ -22,6 +22,7 @@ TOOL_UP = (72, 131, 171)
 TOOL_DOWN = (198, 83, 91)
 MUTED = (125, 126, 132)
 BORDER = (229, 222, 210)
+
 
 
 def parse_gcode(source):
