@@ -15,11 +15,11 @@
     <nav>
       <ul>
         <li><a href="#homepage">Homepage</a></li>
-        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
         <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#electrical">Electrical</a></li>
         <li><a href="#mechanical">Mechanical</a></li>
+        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
         <li><a href="#prototype">Prototype</a></li>
       </ul>
     </nav>
@@ -257,6 +257,233 @@
       The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.
   </p>
 </section>
+<hr>
+<section id="mechanical">
+    <h2>Mechanical Breakdown</h2>
+    <h3>Drawing/Cutting Tool Head</h3>
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\BennetToolHeadDrawing.jpg" alt="Toolhead Drawing">
+            <figcaption>Overall architecture sketch showing pen/knife movement .</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetToolWhiteboard.jpg" alt="Toolhead Drawing2">
+            <figcaption>Sketch of the quick change pen holding system..</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetToolPrototype.jpg" alt="Toolhead Proto">
+            <figcaption>Sketch of the quick change pen holding system..</figcaption>
+        </figure>
+   </div>
+
+    <hr>
+
+    <p>I (Bennett) took the lead on designing and building the ‘tool head’ that does the drawing and cutting on our machine. I started my design process by looking through the available parts in PIE and doing a few sketches along with some rough cardboard and tape models. The general design I landed on used a servo driven pinion gear and two opposed gear racks to actuate both the cutting and the pen tool with a single servo. I did this for the sake of size and mechanical simplicity.</p>
+
+    <hr>
+
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\BennetMill.jpg" alt="Mill">
+            <figcaption>Programming a hole pattern on the manual mill.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetMount.jpg" alt="Mount">
+            <figcaption>Finished servo and slide mount.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetPenHolder.jpg" alt="Pen Holder">
+            <figcaption>Milled pen holder with slide and gear rack attached.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetToolBack.jpg" alt="Tool Back">
+            <figcaption>Front of assembled toolhead.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetToolHead.jpg" alt="Toolhead ">
+            <figcaption>Back of assembled tool head.</figcaption>
+        </figure>
+   </div>
+
+   <hr>
+
+   <p>One of our goals from the beginning was to make a high-quality final product, so we remade most of our parts in aluminum. All the aluminum parts turned out fantastic, and because everything is machined, there is very little flex or tolerance variation to worry about. Not that it really mattered, but my dimensions were generally about +/- 0.001” 😍.</p>
+
+   <hr>
+
+   <div class="figure-row">
+        <figure>
+            <img src="Photos\BennetSketch.jpg" alt="Knife Sketch">
+            <figcaption>Sketch of cutter/knife design.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetInitialCutter.jpg" alt="Initial Cutter">
+            <figcaption>The initial cutter with linear bearing (did not work).</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetKnifeCut.png" alt="Knife Cutaway">
+            <figcaption>Cutaway view of the knife tool.</figcaption>
+        </figure>
+    </div>
+    
+    <hr>
+
+    <p>Once the pen tool was finished and working well for the software team, I moved on to the knife. Cutting capability was a stretch goal, so I didn’t want to spend time on it until our primary goal of drawing was met. The cutting tool was designed to work like a caster wheel: the knife spins freely so it always points forward as the tip drags along. Based on my experience with the vinyl cutter, I knew achieving consistent, repeatable knife pressure would be quite hard, so I incorporated a spring into the cutting tool in an attempt to apply more consistent pressure.</p>
+   
+    <hr>
+
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\BennetBallTest.jpg" alt="Ball Test">
+            <figcaption>Testing the second/ball bearing version of the cutting tool.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetFinalTool.jpg" alt="Final Tool">
+            <figcaption>Final version of the tool head with both the pen and cutting tools attached.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\BennetBearing.jpg" alt="Bearing">
+            <figcaption>Thrust bearing and spring mechanism visible in the final iteration.</figcaption>
+        </figure>
+    </div>
+
+    <hr>
+
+    <p>Achieving smooth vertical and rotational motion was a challenge. Rotational friction had to be extremely low so the knife could pivot smoothly as it dragged across the paper. I first tried an 8mm linear shaft bearing to handle both motions. While the vertical movement was smooth (unsurprising as that’s what it’s designed for), the linear bearing wasn’t rigid enough to handle the side load of cutting. It would jam, stop rotating, and bunch up the paper. The final design uses three ball bearings combined with a custom Delrin bushing for smooth sliding and rotation. Two skateboard-style ball bearings support the side loads and a thrust bearing handles the upward spring pressure, as shown in the system diagram above.</p>
+
+    <hr>
+
+    <h3>Gantry</h3>
+
+    
+    <hr>
+    <strong>Goals:</strong>
+    <ul>
+        <li>Create a way to have low friction in the movement.</li>
+        <li>Attach both sides so that they move together.</li>
+        <li>Use as many found resources to not go over budget.</li>
+    </ul>
+    <hr>
+
+    <strong>First Iteration:</strong>
+    
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\Eiley1.jpg" alt="Eiley1">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley2.png" alt="Eiley2">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley3.jpg" alt="Eiley3">
+        </figure>
+    </div>
+
+    <p>For the first iteration of the gantry, I wanted to minimize the budget as much as possible since we would have to buy our motors and other electronics involved. So, for our base, we found two T-slot aluminum extrusions and two u channels with holes through them to mount our extrusions onto. I also used a cold saw to cut the extrusions while making sure they were the least deformed. </p>
+    <p>To create motion, I chose belts over chains, since they seemed to be more realistic and available for the length that we needed. Something that did not change over the course of the project was how our machine was driven. For the y-axis, the stepper motor drives one pulley which is attached to the opposite side using a belt. This is then attached on a shaft to another pulley which is then attached to our final pulley using another belt. This allowed for all of our pulleys to turn the same way and move with the same speed and acceleration which is what we wanted for the machine. All of the pulleys would be mounted using motor mourning blocks we found and ball bearings to lessen the friction. </p>
+    <p>When looking at our budget, I saw that linear sliders would have been pretty expensive for the amount that we would need, so I thought to create my own. This slider was in the shape of the slot in the aluminum extrusion and allowed for the board to slide freely back and forth. However, when we tested it, it caused far too much friction and was unusable with both sides connected. This was the main issue we wanted to solve in the second iteration. For the x-axis, we had two shafts mounted onto a piece of plywood that could slide back and forth using a custom pulley clamp. This did not end up coming to a physical prototype since we decided to change the whole design of the y-axis first. </p>
+    
+    <hr>
+    
+    <strong>Second Iteration:</strong>
+
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\Eiley4.jpg" alt="Eiley4">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley5.jpg" alt="Eiley5">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley6.png" alt="Eiley6">
+        </figure>
+    </div>
+
+    <p>For the second and final iteration, I decided to get rid of the sliders and utilize the circular linear sliders that Bennett got from the Robo lab. These made the movement much more frictionless than before. In order to mount the shafts that they slid on, I had to design mounting blocks that fit onto the u-channel using M4 screws. These were originally created on the 3d printer in order to validate the design, and then me, Liam, and Bennett created them on the manual metal mill. Additionally, we had to add holes to mount limit switches on two of them so that the machine would know where to stop. </p>
+    <p>To design the actual things that held the sliders, we decided to have a slim profile, with mounts for the belt clamps on either side. On one side, we put a mount for the motor, and on the other there is a mount for an idler pulley. Since we had the motor on one side, the motion of the x-axis was driven by the motor and idler pulley and then used the motor clamps to attach to the toolhead. Additionally, either side of the pulley had to have limit switches so that the machine would not go too far on the x-axis. </p>
+    <p>Next, for the final y-axis, there was not much that changed. We kept the same design for driving the machine, however we did end up changing the size of one of the pulleys half way through the project. For the pulley that was on the motor shaft, we decided to change from having a larger pulley to having a smaller one. This is because the smaller one would allow for smaller and more precise movements, which the larger one did not. To mount our motor, I also created a custom motor mounting block that Bennett fabricated using the manual metal mill.</p>
+    <p>For a lot of our parts, we used the ones that were provided to us by the PIE teaching team. This meant that we had to use the mill or lathe to modify our pulleys and other parts for the mechanisms. However, this also allowed us to spend more money buying things like aluminum or better parts, since we found the majority of our parts. </p>
+    
+    <hr>
+
+    <strong>Clamps Design:</strong>
+
+    <p>One main problem we had to figure out from the start was how to attach the belts to move the y-axis. In the original sketches, I had the idea to create some sort of clamps with a nut and bolt to attach to the belt. However, I decided to try something a bit more risky, which was a design that had two circles and just enough space to hold the belts in place by interlocking two pieces and making the friction between the teeth help to hold it in place. </p>
+    <p>The reason that I decided on this design rather than the nut and bolt one was that I thought that the simplicity of the design would offer more flexibility when tensioning the belts, since no other tools or awkward maneuvering is required to take the belts in and out. It took a bit of testing to see which tolerancing and geometry would have the best results of securing the belts. The final design has two circles with a slightly sloped design on the entrance to the circles to allow for them to fit around the small spaces. Additionally, I opted for a looser belt fit, since the friction of the belts was able to hold them in place enough to not have to worry as much about them being press-fit. </p>
+    
+     <div class="figure-row">
+        <figure>
+            <img src="Photos\Eiley7.jpg" alt="Eiley7">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley8.jpg" alt="Eiley8">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley9.jpg" alt="Eiley9">
+        </figure>
+    </div>
+
+    <hr>
+
+    <h3>Base</h3>
+
+    <strong>Goals:</strong>
+    <ul>
+        <li>Hold paper down through drawing and cutting.</li>
+        <li>Provide support for the gantry to sit on.</li>
+        <li>Contain wiring and other electronics.</li>
+    </ul>
+
+    <strong>First Iteration:</strong>
+    <figure>
+            <img src="Photos\Eiley10.jpg" alt="Eiley10" width="300">
+    </figure>
+
+    <p>For our first iteration, I started with a laser cut piece of plywood, four squares designed to be spaced exactly to hold the legs in place, and a system of small magnets that would clamp down the paper by being attracted to the metal screws in the wood. To line up the piece of paper, I added in L shaped pieces of wood so that the user would know where exactly to place it. Additionally, I had to bring the paper up to the toolhead by laser cutting a 1/8th sheet of plywood and using the miter and table saws to cut a piece of 3/8th sheet plywood. Gluing the two together allowed for the toolhead to get to the paper, however we had to add spacers under the gantry legs so that there was more clearance for the toolhead. The main issues with this version were that the magnets were not strong enough so the paper slipped a lot when cutting and drawing, the L shaped pieces of wood were not fully aligned and caused bunching of the paper, and that the knife would have had nothing to cut onto.</p>
+
+    <hr>
+    <strong>Second Iteration:</strong>
+
+    <p>To solve some of our issues with the second iteration, we got bigger magnets and a cutting mat. I drilled holes in the wood and secured the larger magnets with hot glue in order to keep them in place. We cut the cutting mat using shears and punched holes in it so that the magnets in the wood could still be accessible. On the magnets that held the paper down, I also added a thin layer of hot glue to act as a grip for the paper to hold onto. </p>
+    <p>While this iteration worked better for holding the paper down while drawing, we were still running into issues when cutting. The paper would get stuck and bunch up, which I believe was from the lack of direct force on the corners of the paper. Additionally, we were still running into the same issue of the L shaped pieces of wood, which made it so that the paper would not be completely flat. The reason why they were not gone with this iteration is that I wanted to make it easier for the software team to know where exactly the paper would be each time we drew a sticker and what boundaries we had.</p>
+
+    <hr>
+
+    <strong>Third Iteration:</strong>
+
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\Eiley11.jpg" alt="Eiley11">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley12.jpg" alt="Eiley12">
+        </figure>
+
+        <figure>
+            <img src="Photos\Eiley13.jpg" alt="Eiley13">
+        </figure>
+    </div>
+
+    <p>For our final iteration, we scrapped the L shaped aligners to have the whole thing be a cutting mat. This is because, after talking to the software team, they said the boundaries did not have to be as accurate and precise as I assumed before, and a rectangle drawing of where to put the papers would do just fine. Additionally, we got feedback from the teaching team that making clamps that directly held down the paper would possibly solve our clamping instability issue. I created custom wingnuts using the 3D printer and then we cut and bent some steel so that they would clamp fully down onto the paper without tearing it. </p>
+    <p>This final design also included a piece of sheet metal that was bent and had an open house to hide all of the wires and electronics. I designed two side parts, one of which had a small shelf and holes for the arduino and power cables to be plugged into. These were 3D printed due to the intricacies with the spacing of the bolts, since they are attached to the metal via hex nuts welded onto the sheet metal. I attached everything together using 2 long pieces of wood under both structures.</p>
+</section>
 
 <hr>
 
@@ -291,13 +518,24 @@
 <hr>
 
 <section id="electrical">
+    <h2>Electrical Circuit Design</h2>
+    <p>To control our machine, we paired an Arduino Uno R3 with a CNC Shield V3. Instead of trying to manage a messy breadboard of motor wires, the CNC shield sits right on top of the Arduino and gives us dedicated terminals for motor power, stepper driver sockets, stepper motor connections, endstop limit switches, and an emergency stop.</p>
+    <p>For power, we hooked up a 12V power supply to the shield's power terminals (wiring 12V and GND respectively) and wired an E-stop switch directly into the dedicated e-stop terminal which routes directly to the power line so we can immediately cut power to the motors if anything moves unexpectedly during testing. </p>
+    <p>On the control side, we mounted TMC2208 stepper drivers onto the shield's driver headers and wired our stepper motors into the board's motor terminals. We also wired mechanical limit switches into the endstop pins to act as physical boundaries for homing, allowing the system to reliably find its zero position before starting a run.The limit switches were wired in a normally closed (NC) configuration to ensure that if a wire ever comes loose or disconnects, the circuit breaks and immediately triggers a fault rather than letting an axis crash.</p>
+    <p>Originally, we used A4988 stepper drivers, but these experienced overheating due to the small heatsinks and the motors were very loud when running. We attempted to fix the loud noise by enabling micro stepping on the CNC Shield and also re-calculating the vref that the motors required. However, in the end, we did not see a significant change and decided to upgrade to  TMC2208 drivers. These ran significantly quieter than the A4988s and gave us much smoother, more accurate microstepping. They also came with much larger heatsinks, which helps dissipate heat way better and prevents the drivers from overheating during longer runs.</p>
+</section>
+
+
+<hr>
+
+<section id="System Diagrams">
     <h2>System Diagrams</h2>
     <h3>Electrical</h3>
     <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
     <div class="electrical-diagram">
       <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
     </div>
-    <h3 id="mechanical">Mechanical</h3>
+    </h3>Mechanical</h3>
     <p>These diagrams show the mechanical design and layout of the sticker-cutter, with detailed CAD of key parts.</p>
     <div class="mechanical-gallery">
       <div class="image-container">

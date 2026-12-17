@@ -317,3 +317,18 @@ section {
     }
 }
 
+.figure-row {
+  display: flex;
+  gap: 20px; /* Adds clean space between the figures */
+}
+
+.figure-row figure {
+  margin: 0; /* Removes default browser margins on <figure> */
+  flex: 1;   /* Makes both figures take up equal width */
+}
+
+.figure-row img {
+  width: 100%; /* Ensures images scale nicely inside their figures */
+  height: auto;
+  display: block;
+}
