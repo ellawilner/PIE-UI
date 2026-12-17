@@ -28,7 +28,7 @@ const int PEN_UP_ANGLE = 90;
 const int PEN_DOWN_ANGLE = 165;
 const uint16_t PEN_SETTLE_MS = 400;
 const uint32_t IDLE_DISABLE_MS = 5000; // drivers switch off after waitng this long with no commands
-const int KNIFE_DOWN_ANGLE = 0;
+const int KNIFE_DOWN_ANGLE = 10;
 
 
 long positionSteps[2] = {0, 0};

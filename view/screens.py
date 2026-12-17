@@ -38,6 +38,8 @@ class Screens:
     OVERCUT_MM = 10  # extra distance past end point to close the cut cleanly
     NUDGE_MM = 1.0  # how far each arrow button moves a placed preset
     SNAP_MM = 0.5  # dragging snaps to this grid
+    MIRROR_X = True   # letters come out flipped left-to-right -> True
+    MIRROR_Y = False  # letters come out upside-down -> True
 
     DESIGN_COLORS = (
         PURPLE, BLUE, (146, 155, 133), (193, 142, 112),
@@ -176,6 +178,25 @@ class Screens:
         screen.set_clip(grid_clip)
 
     # HOME SCREEN
+    def back_arrow(self, screen, events, enabled=True):
+        """Round back-arrow button in the top-left corner. True when clicked."""
+        cx, cy, r = 48, 112, 24
+        hovered = enabled and (
+            (pygame.mouse.get_pos()[0] - cx) ** 2
+            + (pygame.mouse.get_pos()[1] - cy) ** 2 <= r * r
+        )
+        fill = self.LAVENDER if hovered else self.SURFACE
+        pygame.draw.circle(screen, fill, (cx, cy), r)
+        pygame.draw.circle(screen, self.BORDER, (cx, cy), r, 2)
+        color = self.NAVY if enabled else self.MUTED
+        pygame.draw.line(screen, color, (cx + 9, cy), (cx - 9, cy), 3)
+        pygame.draw.line(screen, color, (cx - 9, cy), (cx - 1, cy - 8), 3)
+        pygame.draw.line(screen, color, (cx - 9, cy), (cx - 1, cy + 8), 3)
+        return enabled and any(
+            e.type == pygame.MOUSEBUTTONDOWN and e.button == 1
+            and (e.pos[0] - cx) ** 2 + (e.pos[1] - cy) ** 2 <= r * r
+            for e in events
+        )
 
     def homescreen(self, screen, events):
         screen.fill(self.BACKGROUND)
@@ -459,6 +480,8 @@ class Screens:
 
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
+        if self.back_arrow(screen, events, enabled=self.homing_state != "running"):
+            return "home"
         center = self.width // 2
         if done:
             subtitle = "Homing Complete! Device is ready"
@@ -503,6 +526,8 @@ class Screens:
 
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
+        if self.back_arrow(screen, events):
+            return "home"
         center = self.width // 2
         self.text_creator(screen, "Select a Design", center, 156, self.large_font, self.NAVY)
         self.text_creator(screen, "Choose one design to continue.", center, 210, self.small_font, self.MUTED)
@@ -589,6 +614,10 @@ class Screens:
 
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
+        if self.back_arrow(screen, events):
+            self.placing = False
+            self.drag_start = None
+            return None
         center = self.width // 2
         self.text_creator(screen, "Place Your Design", center, 127, self.large_font, self.NAVY)
         self.text_creator(
@@ -731,6 +760,8 @@ class Screens:
     def draw_screen(self, screen, events):
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
+        if self.back_arrow(screen, events):
+            return "home"
         center = self.width // 2
         self.text_creator(screen, "Draw Your Design", center, 127, self.large_font, self.NAVY)
         self.text_creator(
@@ -864,6 +895,8 @@ class Screens:
         preview.update(self.simulation_clock.tick(60) / 1000)
         screen.fill(self.BACKGROUND)
         self.draw_header(screen)
+        if self.back_arrow(screen, events):
+            return "home"
         center = self.width // 2
         self.text_creator(
             screen, "Toolhead Simulation", center, 118, self.large_font, self.NAVY
