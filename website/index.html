@@ -15,7 +15,7 @@
     <nav>
       <ul>
         <li><a href="#homepage">Homepage</a></li>
-        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
+        <li><a href="#system-architecture">System Architecture</a></li>
         <li><a href="#mechanical">Mechanical</a></li>
         <li><a href="#electrical">Electrical</a></li>
         <li><a href="#software">Software</a></li>
@@ -51,212 +51,39 @@
 
 <hr>
 
-<section id="budget-breakdown">
-    <h2>Budget Breakdown</h2>
+<section id="system-diagrams">
+    <h2>System Diagrams</h2>
+    <h3>Electrical</h3>
+    <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
+    <div class="electrical-diagram">
+      <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
+    </div>
+    
+    <hr>
 
-    <h3>Overview</h3>
-    <p>Summary of how our $250 budget was allocated.</p>
+    <h3>Software</h3>
+    <p>The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.</p>
+    
+    <img src="Photos\SoftDiagram.png" alt="Software Diagram">
+    
+    <hr>
 
-    <h3>Table of Components</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Component</th>
-                <th>Description</th>
-                <th>Link</th>
-                <th>Unit Cost</th>
-                <th>Units</th>
-                <th>Cost</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Arduino Uno R3</td>
-                <td>Embedded microcontroller system board</td>
-                <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td>
-                <td>$19.34</td>
-                <td>1</td>
-                <td>$19.34</td>
-            </tr>
-            <tr>
-                <td>CNC Shield</td>
-                <td>Motorshield extension board</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>CNC Driver</td>
-                <td>&mdash;</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>A4988 Stepper Motor Drivers</td>
-                <td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink</td>
-                <td><a href="https://www.amazon.com/dp/B07VFNZ6MY">Amazon</a></td>
-                <td>$2.04</td>
-                <td>2</td>
-                <td>$4.08</td>
-            </tr>
-            <tr>
-                <td>Limit Switch</td>
-                <td>KW4-3Z-3 Micro Limit Switch Lever Type</td>
-                <td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB3VVFTR/">Amazon</a></td>
-                <td>$1.12</td>
-                <td>2</td>
-                <td>$2.24</td>
-            </tr>
-            <tr>
-                <td>Nema 17 Stepper Motor</td>
-                <td>42-48mm body, 1.7A stepper motor</td>
-                <td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a></td>
-                <td>$13.29</td>
-                <td>2</td>
-                <td>$26.58</td>
-            </tr>
-            <tr>
-                <td>Servo Motor</td>
-                <td>Vigor metal geared</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>12V Power Supply</td>
-                <td>&mdash;</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Arduino UNO</td>
-                <td>&mdash;</td>
-                <td>PIE/Robo Lab</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Bearing</td>
-                <td>For 8mm bar</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Spring</td>
-                <td>0.25 x 1 inch</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Slide</td>
-                <td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td>
-                <td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td>
-                <td>$19.09</td>
-                <td>1</td>
-                <td>$19.09</td>
-            </tr>
-            <tr>
-                <td>Sharpie</td>
-                <td>Black felt tip</td>
-                <td>Floor</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Brass Pinion Gear</td>
-                <td>32 Pitch, 16 Tooth</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Straight Gear Rack</td>
-                <td>32 Pitch, 6 inches long</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 10mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>6</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 12mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M3)</td>
-                <td>M3 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M4)</td>
-                <td>M4 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-        </tbody>
-    </table>
-    <p><strong>Total Known Cost: $87.31</strong></p>
+    <h3>Mechanical</h3>
+    <p>These diagrams show the mechanical design and layout of the sticker-cutter, with detailed CAD of key parts.</p>
+    <div class="mechanical-gallery">
+      <div class="image-container">
+        <img src="SystemArchitectureImages/BennettMechArchitecture.jpg" alt="Mechanical design architecture diagram 1">
+      </div>
+      <div class="image-container">
+        <img src="SystemArchitectureImages/EileyMechArchitecture.jpg" alt="Mechanical design architecture diagram 2">
+      </div>
 
+    
+
+
+    </div>
 </section>
 
-<hr>
-
-<section id="data-energy-flow">
-  <h2>Data and Energy Flow</h2>
-
-  <h3>Data and Energy Flow Diagram</h3>
-  <img src="SystemArchitectureImages\SoftwareArchitecture.jpg" alt="Data and Energy Flow Diagram">
-
-  <h3>Explanation</h3>
-  <p>
-      The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.
-  </p>
-</section>
 <hr>
 <section id="mechanical">
     <h2>Mechanical Breakdown</h2>
@@ -532,8 +359,6 @@
     <p>This final design also included a piece of sheet metal that was bent and had an open house to hide all of the wires and electronics. I designed two side parts, one of which had a small shelf and holes for the arduino and power cables to be plugged into. These were 3D printed due to the intricacies with the spacing of the bolts, since they are attached to the metal via hex nuts welded onto the sheet metal. I attached everything together using 2 long pieces of wood under both structures.</p>
 </section>
 
-
-
 <hr>
 
 <section id="electrical">
@@ -612,26 +437,202 @@
 
 </section>
 
+<section id="budget-breakdown">
+    <h2>Budget Breakdown</h2>
+
+    <h3>Overview</h3>
+    <p>Summary of how our $250 budget was allocated.</p>
+
+    <h3>Table of Components</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Description</th>
+                <th>Link</th>
+                <th>Unit Cost</th>
+                <th>Units</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Arduino Uno R3</td>
+                <td>Embedded microcontroller system board</td>
+                <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td>
+                <td>$19.34</td>
+                <td>1</td>
+                <td>$19.34</td>
+            </tr>
+            <tr>
+                <td>CNC Shield</td>
+                <td>Motorshield extension board</td>
+                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
+                <td>$7.99</td>
+                <td>1</td>
+                <td>$7.99</td>
+            </tr>
+            <tr>
+                <td>CNC Driver</td>
+                <td>&mdash;</td>
+                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
+                <td>$7.99</td>
+                <td>1</td>
+                <td>$7.99</td>
+            </tr>
+            <tr>
+                <td>A4988 Stepper Motor Drivers</td>
+                <td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink</td>
+                <td><a href="https://www.amazon.com/dp/B07VFNZ6MY">Amazon</a></td>
+                <td>$2.04</td>
+                <td>2</td>
+                <td>$4.08</td>
+            </tr>
+            <tr>
+                <td>Limit Switch</td>
+                <td>KW4-3Z-3 Micro Limit Switch Lever Type</td>
+                <td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB3VVFTR/">Amazon</a></td>
+                <td>$1.12</td>
+                <td>2</td>
+                <td>$2.24</td>
+            </tr>
+            <tr>
+                <td>Nema 17 Stepper Motor</td>
+                <td>42-48mm body, 1.7A stepper motor</td>
+                <td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a></td>
+                <td>$13.29</td>
+                <td>2</td>
+                <td>$26.58</td>
+            </tr>
+            <tr>
+                <td>Servo Motor</td>
+                <td>Vigor metal geared</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>12V Power Supply</td>
+                <td>&mdash;</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Arduino UNO</td>
+                <td>&mdash;</td>
+                <td>PIE/Robo Lab</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Linear Bearing</td>
+                <td>For 8mm bar</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>8</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Spring</td>
+                <td>0.25 x 1 inch</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Linear Slide</td>
+                <td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td>
+                <td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td>
+                <td>$19.09</td>
+                <td>1</td>
+                <td>$19.09</td>
+            </tr>
+            <tr>
+                <td>Sharpie</td>
+                <td>Black felt tip</td>
+                <td>Floor</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Brass Pinion Gear</td>
+                <td>32 Pitch, 16 Tooth</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Straight Gear Rack</td>
+                <td>32 Pitch, 6 inches long</td>
+                <td>PIE</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2)</td>
+                <td>M2 x 10mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>6</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2)</td>
+                <td>M2 x 16mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>8</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2.5)</td>
+                <td>M2.5 x 8mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M2.5)</td>
+                <td>M2.5 x 12mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>1</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M3)</td>
+                <td>M3 x 16mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+            <tr>
+                <td>Socket Head Hex Bolt (M4)</td>
+                <td>M4 x 8mm</td>
+                <td>Shop</td>
+                <td>&mdash;</td>
+                <td>4</td>
+                <td>&mdash;</td>
+            </tr>
+        </tbody>
+    </table>
+    <p><strong>Total Known Cost: $87.31</strong></p>
+
+</section>
+
 <hr>
 
-<section id="System Diagrams">
-    <h2>System Diagrams</h2>
-    <h3>Electrical</h3>
-    <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
-    <div class="electrical-diagram">
-      <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
-    </div>
-    </h3>Mechanical</h3>
-    <p>These diagrams show the mechanical design and layout of the sticker-cutter, with detailed CAD of key parts.</p>
-    <div class="mechanical-gallery">
-      <div class="image-container">
-        <img src="SystemArchitectureImages/BennettMechArchitecture.jpg" alt="Mechanical design architecture diagram 1">
-      </div>
-      <div class="image-container">
-        <img src="SystemArchitectureImages/EileyMechArchitecture.jpg" alt="Mechanical design architecture diagram 2">
-      </div>
-    </div>
-</section>
+
 
 <hr>
 
