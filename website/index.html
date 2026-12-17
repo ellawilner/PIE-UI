@@ -5,71 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sticker-Cutter | Principles of Integrated Engineering</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
 </head>
 <body>
 
-  <header>
-    <img class="header-banner" src="Design Assets/Header.png" alt="Sticker-What">
-    <nav>
-      <ul>
-        <li><a href="#homepage">Homepage</a></li>
-        <li><a href="#system-architecture">System Architecture</a></li>
-        <li><a href="#mechanical">Mechanical</a></li>
-        <li><a href="#electrical">Electrical</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
-        <li><a href="#prototype">Prototype</a></li>
-      </ul>
-    </nav>
-  </header>
-  
+  <nav class="site-nav">
+    <ul>
+      <li><a href="#homepage">Homepage</a></li>
+      <li><a href="#final-product">Final Product</a></li>
+      <li><a href="#prototype">Prototype</a></li>
+      <li><a href="#mechanical">Mechanical</a></li>
+      <li><a href="#electrical">Electrical</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#budget-breakdown">BOM</a></li>
+    </ul>
+  </nav>
 
 <section id="homepage">
+    <p class="eyebrow">Homepage / Principles of Integrated Engineering</p>
     <h1>Sticker-Cutter</h1>
-    <h2>Homepage</h2>
-    <blockquote>Turn your doodles into something tangible!</blockquote>
+    <h2>Turn your doodles into something tangible!</h2>
     
-    <h3>Team Members</h3>
-    <ul>
-        <li><strong>Ella Wilner</strong> - Software Specialist</li>
-        <li><strong>Jenny Vo</strong> - Software, Electrical, Specialist</li>
-        <li><strong>Liam Smith</strong> - Software, Electrical, Specialist</li>
-        <li><strong>Bennet MacPhee</strong> - Mechanical Specialist, Project Manager</li>
-        <li><strong>Eiley Shat</strong> - Mechanical Specialist</li>
+    <h3>Meet the Team</h3>
+    <ul class="team-grid">
+        <li><strong>Ella Wilner</strong><span>Software Specialist</span></li>
+        <li><strong>Jenny Vo</strong><span>Software, Electrical, Specialist</span></li>
+        <li><strong>Liam Smith</strong><span>Software, Electrical, Specialist</span></li>
+        <li><strong>Bennet MacPhee</strong><span>Mechanical Specialist, Project Manager</span></li>
+        <li><strong>Eiley Shat</strong><span>Mechanical Specialist</span></li>
     </ul>
 
     <h3>Project Summary</h3>
     <p>The Sticker-Cutter is a device designed to help users create stickers from preset designs or custom drawings. Navigate our custom UI to choose a sticker, and watch as the machine draws and cuts it out for you.</p>
 
-    <h3>Final Product Image</h3>
-    <div class="image-container">
-        <img src="Design Assets/final_product.png" alt="Sticker-Cutter final product">
+</section>
+
+<section id="final-product" class="final-product-section">
+    <h2>Final Product</h2>
+    <div class="product-carousel" data-product-carousel role="region" aria-roledescription="carousel" aria-label="Final product photos">
+        <div class="carousel-frame">
+            <button type="button" class="carousel-arrow carousel-arrow-previous" data-carousel-prev aria-label="Previous final product photo">
+                <span aria-hidden="true">&larr;</span>
+            </button>
+            <img data-carousel-image src="final_photos/01afb032-7636-4f58-84b5-7d71ca67578b.JPG" alt="Sticker-Cutter final product photo 1 of 13">
+            <button type="button" class="carousel-arrow carousel-arrow-next" data-carousel-next aria-label="Next final product photo">
+                <span aria-hidden="true">&rarr;</span>
+            </button>
+        </div>
     </div>
 </section>
 
-<<<<<<< Updated upstream
-<hr>
+<section id="prototype">
+    <h2>Prototype</h2>
 
-<section id="system-diagrams">
-    <h2>System Diagrams</h2>
-    <h3>Electrical</h3>
-    <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
-    <div class="electrical-diagram">
-      <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Gantry System</li>
+      <li>Pen Holder</li>
+      <li>Knife Attachment</li>
+      <li>Paper Securing Mechanism</li>
+    </ul>
+
+    <h3>Prototype Gallery</h3>
+    <div class="image-container prototype-gallery">
+      <img src="Photos/d2e86002-9934-42c0-83fb-85ee150b7dbe.jpg" alt="Prototype photo 1">
+      <img src="Photos/b5223be9-3491-4997-bcc1-13696803e043.jpg" alt="Prototype photo 2">
+      <img src="Photos/93b6c0b3-a165-441e-a252-9390df924eeb.jpg" alt="Prototype photo 3">
+      <img src="Photos/76246949-eab1-45d6-8c06-23d5ff5ae4ce.jpg" alt="Prototype photo 4">
     </div>
-    
-    <hr>
+</section>
 
-    <h3>Software</h3>
-    <p>The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.</p>
-    
-    <img src="Photos\SoftDiagram.png" alt="Software Diagram">
-    
-    <hr>
-
-    <h3>Mechanical</h3>
+<section id="mechanical">
+    <h2>Mechanical Breakdown</h2>
+    <div class="mechanical-subsection">
+    <h3>Mechanical System Architecture</h3>
     <p>These diagrams show the mechanical design and layout of the sticker-cutter, with detailed CAD of key parts.</p>
     <div class="mechanical-gallery">
       <div class="image-container">
@@ -78,30 +86,10 @@
       <div class="image-container">
         <img src="SystemArchitectureImages/EileyMechArchitecture.jpg" alt="Mechanical design architecture diagram 2">
       </div>
-
-    
-
+    </div>
 
     </div>
-</section>
-
-=======
-
-<section id="data-energy-flow">
-  <h2>Data and Energy Flow</h2>
-
-  <h3>Data and Energy Flow Diagram</h3>
-  <img src="SystemArchitectureImages\SoftwareArchitecture.jpg" alt="Data and Energy Flow Diagram">
-
-  <h3>Explanation</h3>
-  <p>
-      The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.
-  </p>
-</section>
->>>>>>> Stashed changes
-<hr>
-<section id="mechanical">
-    <h2>Mechanical Breakdown</h2>
+    <div class="mechanical-subsection">
     <h3>Drawing/Cutting Tool Head</h3>
     <div class="figure-row">
         <figure>
@@ -120,7 +108,7 @@
         </figure>
    </div>
 
-    <hr>
+
 
     <p>I (Bennett) took the lead on designing and building the ‘tool head’ that does the drawing and cutting on our machine. I started my design process by looking through the available parts in PIE and doing a few sketches along with some rough cardboard and tape models. The general design I landed on used a servo driven pinion gear and two opposed gear racks to actuate both the cutting and the pen tool with a single servo. I did this for the sake of size and mechanical simplicity.</p>
 
@@ -177,16 +165,6 @@
         <figure>
             <img src="Photos\BennetMill.jpg" alt="Mill">
             <figcaption>Programming a hole pattern on the manual mill.</figcaption>
-        </figure>
-
-        <figure>
-            <img src="Photos\BennetMount.jpg" alt="Mount">
-            <figcaption>Finished servo and slide mount.</figcaption>
-        </figure>
-
-        <figure>
-            <img src="Photos\BennetPenHolder.jpg" alt="Pen Holder">
-            <figcaption>Milled pen holder with slide and gear rack attached.</figcaption>
         </figure>
 
         <figure>
@@ -252,11 +230,13 @@
 
     <hr>
 
+    </div>
+    <div class="mechanical-subsection">
     <h3>Gantry</h3>
 
     
     <hr>
-    <strong>Goals:</strong>
+    <h4>Goals:</h4>
     <ul>
         <li>Create a way to have low friction in the movement.</li>
         <li>Attach both sides so that they move together.</li>
@@ -264,7 +244,7 @@
     </ul>
     <hr>
 
-    <strong>First Iteration:</strong>
+    <h4>First Iteration:</h4>
     
     <div class="figure-row">
         <figure>
@@ -272,11 +252,11 @@
         </figure>
 
         <figure>
-            <img src="Photos\Eiley2.png" alt="Eiley2">
+            <img src="Photos\Eiley3.jpg" alt="Eiley3">
         </figure>
 
         <figure>
-            <img src="Photos\Eiley3.jpg" alt="Eiley3">
+            <img src="Photos\Eiley2.png" alt="Eiley2">
         </figure>
     </div>
 
@@ -286,7 +266,7 @@
     
     <hr>
     
-    <strong>Second Iteration:</strong>
+    <h4>Second Iteration:</h4>
 
     <div class="figure-row">
         <figure>
@@ -309,7 +289,7 @@
     
     <hr>
 
-    <strong>Clamps Design:</strong>
+    <h4>Clamps Design:</h4>
 
     <p>One main problem we had to figure out from the start was how to attach the belts to move the y-axis. In the original sketches, I had the idea to create some sort of clamps with a nut and bolt to attach to the belt. However, I decided to try something a bit more risky, which was a design that had two circles and just enough space to hold the belts in place by interlocking two pieces and making the friction between the teeth help to hold it in place. </p>
     <p>The reason that I decided on this design rather than the nut and bolt one was that I thought that the simplicity of the design would offer more flexibility when tensioning the belts, since no other tools or awkward maneuvering is required to take the belts in and out. It took a bit of testing to see which tolerancing and geometry would have the best results of securing the belts. The final design has two circles with a slightly sloped design on the entrance to the circles to allow for them to fit around the small spaces. Additionally, I opted for a looser belt fit, since the friction of the belts was able to hold them in place enough to not have to worry as much about them being press-fit. </p>
@@ -330,16 +310,18 @@
 
     <hr>
 
+    </div>
+    <div class="mechanical-subsection">
     <h3>Base</h3>
 
-    <strong>Goals:</strong>
+    <h4>Goals:</h4>
     <ul>
         <li>Hold paper down through drawing and cutting.</li>
         <li>Provide support for the gantry to sit on.</li>
         <li>Contain wiring and other electronics.</li>
     </ul>
 
-    <strong>First Iteration:</strong>
+    <h4>First Iteration:</h4>
     <figure>
             <img src="Photos\Eiley10.jpg" alt="Eiley10" width="300">
     </figure>
@@ -347,14 +329,14 @@
     <p>For our first iteration, I started with a laser cut piece of plywood, four squares designed to be spaced exactly to hold the legs in place, and a system of small magnets that would clamp down the paper by being attracted to the metal screws in the wood. To line up the piece of paper, I added in L shaped pieces of wood so that the user would know where exactly to place it. Additionally, I had to bring the paper up to the toolhead by laser cutting a 1/8th sheet of plywood and using the miter and table saws to cut a piece of 3/8th sheet plywood. Gluing the two together allowed for the toolhead to get to the paper, however we had to add spacers under the gantry legs so that there was more clearance for the toolhead. The main issues with this version were that the magnets were not strong enough so the paper slipped a lot when cutting and drawing, the L shaped pieces of wood were not fully aligned and caused bunching of the paper, and that the knife would have had nothing to cut onto.</p>
 
     <hr>
-    <strong>Second Iteration:</strong>
+    <h4>Second Iteration:</h4>
 
     <p>To solve some of our issues with the second iteration, we got bigger magnets and a cutting mat. I drilled holes in the wood and secured the larger magnets with hot glue in order to keep them in place. We cut the cutting mat using shears and punched holes in it so that the magnets in the wood could still be accessible. On the magnets that held the paper down, I also added a thin layer of hot glue to act as a grip for the paper to hold onto. </p>
     <p>While this iteration worked better for holding the paper down while drawing, we were still running into issues when cutting. The paper would get stuck and bunch up, which I believe was from the lack of direct force on the corners of the paper. Additionally, we were still running into the same issue of the L shaped pieces of wood, which made it so that the paper would not be completely flat. The reason why they were not gone with this iteration is that I wanted to make it easier for the software team to know where exactly the paper would be each time we drew a sticker and what boundaries we had.</p>
 
     <hr>
 
-    <strong>Third Iteration:</strong>
+    <h4>Third Iteration:</h4>
 
     <div class="figure-row">
         <figure>
@@ -372,29 +354,38 @@
 
     <p>For our final iteration, we scrapped the L shaped aligners to have the whole thing be a cutting mat. This is because, after talking to the software team, they said the boundaries did not have to be as accurate and precise as I assumed before, and a rectangle drawing of where to put the papers would do just fine. Additionally, we got feedback from the teaching team that making clamps that directly held down the paper would possibly solve our clamping instability issue. I created custom wingnuts using the 3D printer and then we cut and bent some steel so that they would clamp fully down onto the paper without tearing it. </p>
     <p>This final design also included a piece of sheet metal that was bent and had an open house to hide all of the wires and electronics. I designed two side parts, one of which had a small shelf and holes for the arduino and power cables to be plugged into. These were 3D printed due to the intricacies with the spacing of the bolts, since they are attached to the metal via hex nuts welded onto the sheet metal. I attached everything together using 2 long pieces of wood under both structures.</p>
+    </div>
 </section>
-
-<hr>
 
 <section id="electrical">
     <h2>Electrical Circuit Design</h2>
+    <h3>Electrical System Architecture</h3>
+    <p>Below is a system architecture diagram for the electrical components of our CNC sticker-cutter.</p>
+    <div class="electrical-diagram">
+      <img src="SystemArchitectureImages\ElectricalArchitecture.jpg" alt="Circuit Diagram">
+    </div>
+
     <p>To control our machine, we paired an Arduino Uno R3 with a CNC Shield V3. Instead of trying to manage a messy breadboard of motor wires, the CNC shield sits right on top of the Arduino and gives us dedicated terminals for motor power, stepper driver sockets, stepper motor connections, endstop limit switches, and an emergency stop.</p>
     <p>For power, we hooked up a 12V power supply to the shield's power terminals (wiring 12V and GND respectively) and wired an E-stop switch directly into the dedicated e-stop terminal which routes directly to the power line so we can immediately cut power to the motors if anything moves unexpectedly during testing. </p>
     <p>On the control side, we mounted TMC2208 stepper drivers onto the shield's driver headers and wired our stepper motors into the board's motor terminals. We also wired mechanical limit switches into the endstop pins to act as physical boundaries for homing, allowing the system to reliably find its zero position before starting a run.The limit switches were wired in a normally closed (NC) configuration to ensure that if a wire ever comes loose or disconnects, the circuit breaks and immediately triggers a fault rather than letting an axis crash.</p>
     <p>Originally, we used A4988 stepper drivers, but these experienced overheating due to the small heatsinks and the motors were very loud when running. We attempted to fix the loud noise by enabling micro stepping on the CNC Shield and also re-calculating the vref that the motors required. However, in the end, we did not see a significant change and decided to upgrade to  TMC2208 drivers. These ran significantly quieter than the A4988s and gave us much smoother, more accurate microstepping. They also came with much larger heatsinks, which helps dissipate heat way better and prevents the drivers from overheating during longer runs.</p>
 </section>
 
-<hr>
-
 <section id="software">
     <h2>Software</h2>
+    <div class="software-architecture">
+        <h3>Software Architecture &amp; Data Flow</h3>
+        <img class="software-diagram" src="SystemArchitectureImages\SoftwareArchitecture.jpg" alt="Software architecture and data-flow diagram">
+        <h4>Explanation</h4>
+        <p>The diagram shows the main data and energy flows in our CNC sticker-cutter. Starting at the Python UI, a user can select a sticker design and control the job. This information is sent over serial to the Arduino, which parses it into executable commands. The commands actuate the motors, while inputs from components such as limit switches support functions like homing.</p>
+    </div>
 
     <h3>Initial Software</h3>
 
     <p>Our testing phase software consisted of a series of open source programs designed for Arduino CNC machine control. GRBL is an open source arduino program that translates G-code (the CNC command language) into stepper motor control. We used GRBL in conjunction with Universal G-code Sender (UGS), a program that sends G-code from the computer to the Arduino through a serial connection. These were very useful during the early stages of our project when we were doing major troubleshooting to get our gantry functional, but proved difficult to modify when we needed higher functionality. Our largest early roadblock was controlling our toolhead servo. GRBL is only designed for stepper motor control, and while we were able to get some functionality, it was clear we needed to design our own software to get the control we needed.</p>
 
-    <figure>
-            <img src="Photos\Liam1.png" alt="Liam1" width="500">
+    <figure class="initial-software-figure">
+        <img class="initial-software-image" src="Photos\Liam1.png" alt="Initial software using GRBL and Universal G-code Sender">
     </figure>
 
     <hr>
@@ -403,44 +394,38 @@
 
     <p>Our custom user interface and CNC software were designed to be fully integrated and modifiable. This new framework allowed for more precise control over the toolhead, custom G-code generation, and custom displays. The UI portion is coded in Python and the Arduino translator is coded in Arduino IDE.</p>
 
-     <figure>
-            <img src="Photos\Liam2.png" alt="Liam2" width="500">
-     </figure>
+    <div class="software-video-grid">
+        <figure class="software-video">
+            <video src="videos/Sticker%3BWhatFreehandDrawing.mp4" controls autoplay muted loop playsinline preload="auto" aria-label="Custom software freehand drawing mode"></video>
+            <figcaption>Freehand drawing</figcaption>
+        </figure>
+        <figure class="software-video">
+            <video src="videos/Sticker%3BWhatPresetUI.mp4" controls autoplay muted loop playsinline preload="auto" aria-label="Custom software preset selection mode"></video>
+            <figcaption>Preset selection</figcaption>
+        </figure>
+    </div>
+
+    <div class="software-feature-grid">
+        <article class="software-feature">
+            <h4>Drawing Design:</h4>
+            <img src="Photos\Liam3.png" alt="Drawing design interface">
+            <p>The drawing tool uses a pygame script for point and click vector-based  image generation. The SVG drawing paths are then run through a G-code conversion function which writes G-code for both the draw and cut paths using the vector X-Y coordinates. The cut path only includes the first drawn stroke and is scaled up from the center to create a boundary. Additionally, the cut path incorporates a lead-in cut to ensure that the cutter tool has the proper orientation. The drawing space is scaled and bounded so that the drawing paths are always within the physical workspace.</p>
+        </article>
+        <article class="software-feature">
+            <h4>Simulate:</h4>
+            <img src="Photos\Liam4.png" alt="Toolhead path simulation">
+            <p>The simulation tool plots out the path of the toolhead visually, showing both the drawing and cut plans.</p>
+        </article>
+        <article class="software-feature">
+            <h4>Preset Designs:</h4>
+            <img src="Photos\Liam5.png" alt="Preset sticker designs">
+            <p>Preset selections are high detail and have had their G-code edited manually, allowing for a showcase of the device’s highest level capabilities. Selecting a design cues the corresponding G-code to be sent to the Arduino.</p>
+        </article>
+    </div>
 
     <hr>
 
-    <strong>Drawing Design:</strong>
-
-    <p>The drawing tool uses a pygame script for point and click vector-based  image generation. The SVG drawing paths are then run through a G-code conversion function which writes G-code for both the draw and cut paths using the vector X-Y coordinates. The cut path only includes the first drawn stroke and is scaled up from the center to create a boundary. Additionally, the cut path incorporates a lead-in cut to ensure that the cutter tool has the proper orientation. The drawing space is scaled and bounded so that the drawing paths are always within the physical workspace.</p>
-
-    
-    <figure>
-        <img src="Photos\Liam3.png" alt="Liam3" width="500">
-    </figure>
-
-    <hr>
-
-    <strong>Simulate:</strong>
-
-    <p>The simulation tool plots out the path of the toolhead visually, showing both the drawing and cut plans. </p>
-
-    <figure>
-        <img src="Photos\Liam4.png" alt="Liam4" width="500">
-    </figure>
-
-    <hr>
-
-    <strong>Preset Designs:</strong>
-
-    <p>Preset selections are high detail and have had their G-code edited manually, allowing for a showcase of the device’s highest level capabilities. Selecting a design cues the corresponding G-code to be sent to the Arduino.</p>
-
-    <figure>
-        <img src="Photos\Liam5.png" alt="Liam5" width="500">
-    </figure>
-
-    <hr>
-
-    <strong>Arduino Firmware</strong>
+    <h4>Arduino Firmware</h4>
 
     <p>The Arduino firmware translates the developed G-code into stepper motor and servo commands. The stepper motor movement speed was calibrated with physical measurements so the digital and physical toolheads remain aligned. Stepper motor movement takes one of two states, a rapid movement state for moving between empty space, and a slow movement speed to preserve detail while the toolhead is engaged. </p>
     <p>Servo controls were more difficult to establish, as the G-code language is designed for XYZ stepper motor CNCs. We created three states for the servo, pen down, cutter down, and both tools up. We were then able to run the servo off of the Z-axis by setting the specific servo angles when the Z-axis read specific commands. We then appended these Z-axis integers into the XY G-code generation. </p>
@@ -453,7 +438,7 @@
 </section>
 
 <section id="budget-breakdown">
-    <h2>Budget Breakdown</h2>
+    <h2>Bill of Materials &amp; Budget Breakdown</h2>
 
     <h3>Overview</h3>
     <p>Summary of how our $250 budget was allocated.</p>
@@ -645,14 +630,7 @@
 
 </section>
 
-<hr>
-
-
-
-<hr>
-
-<hr>
-<section id="budget-breakdown">
+<section id="budget-breakdown-duplicate" hidden>
     <h2>Budget Breakdown</h2>
 
     <h3>Overview</h3>
@@ -844,29 +822,7 @@
     <p><strong>Total Known Cost: $87.31</strong></p>
 
 </section>
-<hr>
-
-<section id="prototype">
-    <h2>Prototype</h2>
-       
-    <h3>Key Features</h3>
-    <ul>
-      <li>Gantry System</li>
-      <li>Pen Holder</li>
-      <li>Knife Attachment</li>
-      <li>Paper Securing Mechanism</li>
-    </ul>
-
-    <h3>Prototype Gallery</h3>
-    <div class="image-container prototype-gallery">
-      <img src="Photos/d2e86002-9934-42c0-83fb-85ee150b7dbe.jpg" alt="Prototype photo 1">
-      <img src="Photos/b5223be9-3491-4997-bcc1-13696803e043.jpg" alt="Prototype photo 2">
-      <img src="Photos/93b6c0b3-a165-441e-a252-9390df924eeb.jpg" alt="Prototype photo 3">
-      <img src="Photos/76246949-eab1-45d6-8c06-23d5ff5ae4ce.jpg" alt="Prototype photo 4">
-    </div>
-  
-  </section>
-  
-
+<script src="final-product-carousel.js" defer></script>
+<script src="image-lightbox.js" defer></script>
 </body>
 </html>
