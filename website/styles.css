@@ -514,6 +514,7 @@ a:hover {
 .software-video figcaption {
   padding: 0.65rem 0;
   color: var(--muted);
+  background: transparent;
 }
 
 .software-feature-grid {
@@ -660,7 +661,9 @@ footer {
     gap: 0.15rem;
     width: 100%;
     padding: 0.45rem;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
   }
 
   .site-nav a {
@@ -673,12 +676,15 @@ footer {
     margin: 0.75rem auto;
     padding: 1.35rem;
     border-radius: 18px;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 100px;
   }
 
   .team-grid {
-    grid-template-columns: repeat(5, minmax(170px, 1fr));
-    overflow-x: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-grid li strong {
+    white-space: normal;
   }
 
   #homepage {
@@ -736,15 +742,24 @@ footer {
   }
 }
 
-@media (min-width: 721px) and (max-width: 960px) {
-  .software-feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 721px) and (max-width: 860px) {
+  .site-nav ul {
+    gap: 0.15rem;
+    width: 100%;
+    padding: 0.45rem;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.58rem;
+    font-size: 0.82rem;
   }
 }
 
-@media (max-width: 430px) {
-  .team-grid {
-    grid-template-columns: repeat(5, minmax(170px, 1fr));
+@media (min-width: 721px) and (max-width: 960px) {
+  .software-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
