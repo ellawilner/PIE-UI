@@ -282,6 +282,53 @@
 
     <p>I (Bennett) took the lead on designing and building the ‘tool head’ that does the drawing and cutting on our machine. I started my design process by looking through the available parts in PIE and doing a few sketches along with some rough cardboard and tape models. The general design I landed on used a servo driven pinion gear and two opposed gear racks to actuate both the cutting and the pen tool with a single servo. I did this for the sake of size and mechanical simplicity.</p>
 
+   <hr>
+
+   <div class="figure-row">
+        <figure>
+            <img src="Photos\Bennet1.png" alt="Bennet1">
+            <figcaption>Early CAD with draft pen tool and no knife.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\Bennet2.png" alt="Bennet2">
+            <figcaption>System architecture diagram of the complete tool head.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\Bennet3.png" alt="Bennet3">
+            <figcaption>Final CAD of the tool head showing all parts. .</figcaption>
+        </figure>
+   </div>
+
+    <hr>
+
+    <p>I wanted to manufacture as many parts as possible on the mill and lathe, so I did my CAD with machining in mind. I worked in inches rather than millimeters because the shop mostly uses imperial machines and tooling, and I kept parts within the dimensions of our 1”x4”x12” aluminum stock. Since I chose more expensive aluminum over cheap 3D printing, I was as thoughtful as possible about the budget in all other areas. I sourced as much hardware, bearings, etc., from PIE and the shop, and only ordered what absolutely couldn’t be scavenged.</p>
+
+   
+    <hr>
+
+    <div class="figure-row">
+        <figure>
+            <img src="Photos\Bennet4.jpg" alt="Bennet4">
+            <figcaption>Three iterations of the pen holder.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\Bennet5.jpg" alt="Bennet5">
+            <figcaption>3D printed prototype tool head.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="Photos\Bennet6.jpg" alt="Bennet6">
+            <figcaption>First powered test of the prototype toolhead.</figcaption>
+        </figure>
+   </div>
+
+    <hr>
+
+    <p>It made sense to 3D print the tool head initially so the software team could get to testing as quickly as possible. Printing the parts offered a helpful opportunity to catch any little design mistakes like off dimension etc as well. </p>
+
     <hr>
 
     <div class="figure-row">
@@ -485,35 +532,7 @@
     <p>This final design also included a piece of sheet metal that was bent and had an open house to hide all of the wires and electronics. I designed two side parts, one of which had a small shelf and holes for the arduino and power cables to be plugged into. These were 3D printed due to the intricacies with the spacing of the bolts, since they are attached to the metal via hex nuts welded onto the sheet metal. I attached everything together using 2 long pieces of wood under both structures.</p>
 </section>
 
-<hr>
 
-<section id="software">
-    <h2>Evolution of the Code</h2>
-    
-    <ol>
-        <li>
-            <strong>Initial Logic:</strong>
-            <ul>
-                <li>The first iteration of our code was primarily driven by a UGS software, which allowed us to test base functionality of the motors and establish early calibration. However, because this was a pre-established sensor, we did not have full control over the code, a key factor driving our ultimate decision to pivot.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Second Iteration:</strong>
-            <ul>
-                <li>We pivoted to a custom Python-based control system to gain more precise control over CNC operations and implement a proper user interface. This gave us more freedom to set preset designs and enable custom drawings. Additionally, using Python and Git allowed us to work in conjunction far more efficiently than with the previous method.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Final Iteration:</strong>
-            <ul>
-                <li>The final iteration of our code focused on refining the user interface and improving the overall performance of the CNC control system. This included adding page boundaries to keep the pen on the paper, further calibration for more consistent cutting, and interface tweaks for a smoother user experience.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <h3>Final Code Design Elements</h3>
-    <p><strong>Code Repository:</strong> <a href="https://github.com/ellawilner/PIE-UI.git">GitHub Link</a></p>
-</section>
 
 <hr>
 
@@ -525,6 +544,73 @@
     <p>Originally, we used A4988 stepper drivers, but these experienced overheating due to the small heatsinks and the motors were very loud when running. We attempted to fix the loud noise by enabling micro stepping on the CNC Shield and also re-calculating the vref that the motors required. However, in the end, we did not see a significant change and decided to upgrade to  TMC2208 drivers. These ran significantly quieter than the A4988s and gave us much smoother, more accurate microstepping. They also came with much larger heatsinks, which helps dissipate heat way better and prevents the drivers from overheating during longer runs.</p>
 </section>
 
+<hr>
+
+<section id="software">
+    <h2>Software</h2>
+
+    <h3>Initial Software</h3>
+
+    <p>Our testing phase software consisted of a series of open source programs designed for Arduino CNC machine control. GRBL is an open source arduino program that translates G-code (the CNC command language) into stepper motor control. We used GRBL in conjunction with Universal G-code Sender (UGS), a program that sends G-code from the computer to the Arduino through a serial connection. These were very useful during the early stages of our project when we were doing major troubleshooting to get our gantry functional, but proved difficult to modify when we needed higher functionality. Our largest early roadblock was controlling our toolhead servo. GRBL is only designed for stepper motor control, and while we were able to get some functionality, it was clear we needed to design our own software to get the control we needed.</p>
+
+    <figure>
+            <img src="Photos\Liam1.png" alt="Liam1" width="500">
+    </figure>
+
+    <hr>
+
+    <h3>Custom Software</h3>
+
+    <p>Our custom user interface and CNC software were designed to be fully integrated and modifiable. This new framework allowed for more precise control over the toolhead, custom G-code generation, and custom displays. The UI portion is coded in Python and the Arduino translator is coded in Arduino IDE.</p>
+
+     <figure>
+            <img src="Photos\Liam2.png" alt="Liam2" width="500">
+     </figure>
+
+    <hr>
+
+    <strong>Drawing Design:</strong>
+
+    <p>The drawing tool uses a pygame script for point and click vector-based  image generation. The SVG drawing paths are then run through a G-code conversion function which writes G-code for both the draw and cut paths using the vector X-Y coordinates. The cut path only includes the first drawn stroke and is scaled up from the center to create a boundary. Additionally, the cut path incorporates a lead-in cut to ensure that the cutter tool has the proper orientation. The drawing space is scaled and bounded so that the drawing paths are always within the physical workspace.</p>
+
+    
+    <figure>
+        <img src="Photos\Liam3.png" alt="Liam3" width="500">
+    </figure>
+
+    <hr>
+
+    <strong>Simulate:</strong>
+
+    <p>The simulation tool plots out the path of the toolhead visually, showing both the drawing and cut plans. </p>
+
+    <figure>
+        <img src="Photos\Liam4.png" alt="Liam4" width="500">
+    </figure>
+
+    <hr>
+
+    <strong>Preset Designs:</strong>
+
+    <p>Preset selections are high detail and have had their G-code edited manually, allowing for a showcase of the device’s highest level capabilities. Selecting a design cues the corresponding G-code to be sent to the Arduino.</p>
+
+    <figure>
+        <img src="Photos\Liam5.png" alt="Liam5" width="500">
+    </figure>
+
+    <hr>
+
+    <strong>Arduino Firmware</strong>
+
+    <p>The Arduino firmware translates the developed G-code into stepper motor and servo commands. The stepper motor movement speed was calibrated with physical measurements so the digital and physical toolheads remain aligned. Stepper motor movement takes one of two states, a rapid movement state for moving between empty space, and a slow movement speed to preserve detail while the toolhead is engaged. </p>
+    <p>Servo controls were more difficult to establish, as the G-code language is designed for XYZ stepper motor CNCs. We created three states for the servo, pen down, cutter down, and both tools up. We were then able to run the servo off of the Z-axis by setting the specific servo angles when the Z-axis read specific commands. We then appended these Z-axis integers into the XY G-code generation. </p>
+    <p>The Arduino code also handles homing. The homing feature separately runs the X and Y stepper motors until the limit switches are tripped. This ensures that the digital and physical workplaces are congruous and serves as our main safety feature as the paths should never go out of bounds and cause motor or chassis damage.</p>
+
+    <h3>Final Code Design Elements</h3>
+
+    <p><strong>Code Repository:</strong> <a href="https://github.com/ellawilner/PIE-UI.git">GitHub Link</a></p>
+
+</section>
 
 <hr>
 
