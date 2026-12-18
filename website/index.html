@@ -26,12 +26,27 @@
     <h2>Turn your doodles into something tangible!</h2>
     
     <h3>Meet the Team</h3>
-    <ul class="team-grid">
-        <li><strong>Ella Wilner</strong><span>Software Specialist</span></li>
-        <li><strong>Jenny Vo</strong><span>Software, Electrical, Specialist</span></li>
-        <li><strong>Liam Smith</strong><span>Software, Electrical, Specialist</span></li>
-        <li><strong>Bennet MacPhee</strong><span>Mechanical Specialist, Project Manager</span></li>
-        <li><strong>Eiley Shat</strong><span>Mechanical Specialist</span></li>
+       <ul class="team-grid">
+        <li>
+            <img src="Photos/ellapfp.png" alt="Ella Wilner">
+            <strong>Ella Wilner</strong><span>Software Specialist</span>
+        </li>
+        <li>
+            <img src="Photos/jennypfp.png" alt="Jenny Vo">
+            <strong>Jenny Vo</strong><span>Software, Electrical, Specialist</span>
+        </li>
+        <li>
+            <img src="Photos/liampfp.png" alt="Liam Smith">
+            <strong>Liam Smith</strong><span>Software, Electrical, Specialist</span>
+        </li>
+        <li>
+            <img src="Photos\bennettpfp.png" alt="Bennet MacPhee">
+            <strong>Bennet MacPhee</strong><span>Mechanical Specialist, Project Manager</span>
+        </li>
+        <li>
+            <img src="Photos\eileypfp.png" alt="Eiley Shat">
+            <strong>Eiley Shat</strong><span>Mechanical Specialist</span>
+        </li>
     </ul>
 
     <h3>Project Summary</h3>
@@ -431,6 +446,10 @@
     <p>Servo controls were more difficult to establish, as the G-code language is designed for XYZ stepper motor CNCs. We created three states for the servo, pen down, cutter down, and both tools up. We were then able to run the servo off of the Z-axis by setting the specific servo angles when the Z-axis read specific commands. We then appended these Z-axis integers into the XY G-code generation. </p>
     <p>The Arduino code also handles homing. The homing feature separately runs the X and Y stepper motors until the limit switches are tripped. This ensures that the digital and physical workplaces are congruous and serves as our main safety feature as the paths should never go out of bounds and cause motor or chassis damage.</p>
 
+    
+
+    <p> </p> 
+
     <h3>Final Code Design Elements</h3>
 
     <p><strong>Code Repository:</strong> <a href="https://github.com/ellawilner/PIE-UI.git">GitHub Link</a></p>
@@ -444,384 +463,56 @@
     <p>Summary of how our $250 budget was allocated.</p>
 
     <h3>Table of Components</h3>
-    <table>
+        <table>
         <thead>
-            <tr>
-                <th>Component</th>
-                <th>Description</th>
-                <th>Link</th>
-                <th>Unit Cost</th>
-                <th>Units</th>
-                <th>Cost</th>
-            </tr>
+            <tr><th>Component</th><th>Description</th><th>Link</th><th>Unit Cost</th><th>Units</th><th>Cost</th></tr>
         </thead>
         <tbody>
-            <tr>
-                <td>Arduino Uno R3</td>
-                <td>Embedded microcontroller system board</td>
-                <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td>
-                <td>$19.34</td>
-                <td>1</td>
-                <td>$19.34</td>
-            </tr>
-            <tr>
-                <td>CNC Shield</td>
-                <td>Motorshield extension board</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>CNC Driver</td>
-                <td>&mdash;</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>A4988 Stepper Motor Drivers</td>
-                <td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink</td>
-                <td><a href="https://www.amazon.com/dp/B07VFNZ6MY">Amazon</a></td>
-                <td>$2.04</td>
-                <td>2</td>
-                <td>$4.08</td>
-            </tr>
-            <tr>
-                <td>Limit Switch</td>
-                <td>KW4-3Z-3 Micro Limit Switch Lever Type</td>
-                <td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB3VVFTR/">Amazon</a></td>
-                <td>$1.12</td>
-                <td>2</td>
-                <td>$2.24</td>
-            </tr>
-            <tr>
-                <td>Nema 17 Stepper Motor</td>
-                <td>42-48mm body, 1.7A stepper motor</td>
-                <td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a></td>
-                <td>$13.29</td>
-                <td>2</td>
-                <td>$26.58</td>
-            </tr>
-            <tr>
-                <td>Servo Motor</td>
-                <td>Vigor metal geared</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>12V Power Supply</td>
-                <td>&mdash;</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Arduino UNO</td>
-                <td>&mdash;</td>
-                <td>PIE/Robo Lab</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Bearing</td>
-                <td>For 8mm bar</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Spring</td>
-                <td>0.25 x 1 inch</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Slide</td>
-                <td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td>
-                <td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td>
-                <td>$19.09</td>
-                <td>1</td>
-                <td>$19.09</td>
-            </tr>
-            <tr>
-                <td>Sharpie</td>
-                <td>Black felt tip</td>
-                <td>Floor</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Brass Pinion Gear</td>
-                <td>32 Pitch, 16 Tooth</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Straight Gear Rack</td>
-                <td>32 Pitch, 6 inches long</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 10mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>6</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 12mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M3)</td>
-                <td>M3 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M4)</td>
-                <td>M4 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
+            <tr><td>Arduino Uno R3</td><td>Embedded microcontroller system board</td><td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td><td>$19.34</td><td>1</td><td>$19.34</td></tr>
+           <tr><td>CNC Shield</td><td>CNC Driver Expansion Board for Arduino</td><td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a><br><a href="https://www.makerstore.com.au/wp-content/uploads/filebase/publications/CNC-Shield-Guide-v1.0.pdf">Datasheet</a></td><td>$7.99</td><td>1</td><td>$7.99</td></tr>
+            <tr><td>A4988 Stepper Motor Drivers</td><td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink (Part # 3-01-0108-5pcs)</td><td><a href="https://www.amazon.com/dp/B07BND65C8">Amazon</a><br><a href="http://hiletgo.com/ProductDetail/1952643.html">Datasheet</a></td><td>$2.04</td><td>2</td><td>$10.19</td></tr>
+            <tr><td>Limit Switch</td><td>KW4-3Z-3 Micro Limit Switch Lever Type (Part # MLSTMSSLT-G-8)</td><td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB6VVFTR/">Amazon</a></td><td>$1.12</td><td>2</td><td>$2.24</td></tr>
+            <tr><td>Nema 17 Stepper Motor</td><td>Nema 17 Stepper Motor, 42-48mm Body, 1.7A (Part # MK-STEPPER-1748-1PC)</td><td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a><br><a href="https://makerele.com/products/makerele-nema-17-stepper-motors?variant=44861710139443">Datasheet</a></td><td>$13.29</td><td>2</td><td>$26.58</td></tr>
+            <tr><td>Servo Motor</td><td>Vigor metal geared</td><td>PIE</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>12V Power Supply</td><td>&mdash;</td><td>PIE</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Arduino UNO</td><td>&mdash;</td><td>PIE/Robo Lab</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Linear Bearing</td><td>For 8mm bar</td><td>PIE</td><td>&mdash;</td><td>8</td><td>&mdash;</td></tr>
+            <tr><td>Spring</td><td>0.25&Prime; x 1&Prime;</td><td>PIE</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Linear Slide</td><td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td><td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td><td>$19.09</td><td>1</td><td>$19.09</td></tr>
+            <tr><td>Sharpie</td><td>Black felt tip</td><td>Floor</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Brass Pinion Gear</td><td>32 Pitch, 16 Tooth</td><td>PIE</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Straight Gear Rack</td><td>32 Pitch, 6&Prime; long</td><td>PIE</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M2)</td><td>M2 x 10mm</td><td>Shop</td><td>&mdash;</td><td>6</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M2)</td><td>M2 x 16mm</td><td>Shop</td><td>&mdash;</td><td>8</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M2.5)</td><td>M2.5 x 8mm</td><td>Shop</td><td>&mdash;</td><td>4</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M2.5)</td><td>M2.5 x 12mm</td><td>Shop</td><td>&mdash;</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M3)</td><td>M3 x 16mm</td><td>Shop</td><td>&mdash;</td><td>4</td><td>&mdash;</td></tr>
+            <tr><td>Socket Head Hex Bolt (M4)</td><td>M4 x 8mm</td><td>Shop</td><td>&mdash;</td><td>4</td><td>&mdash;</td></tr>
+            <tr><td>Aluminum Extrusion</td><td>1&Prime; x 1&Prime; T-slot profile</td><td>PIE</td><td>&mdash;</td><td>32&Prime;</td><td>&mdash;</td></tr>
+            <tr><td>Aluminum Extrusion</td><td>1-7/8&Prime; x 1-7/8&Prime; drilled U profile</td><td>PIE</td><td>&mdash;</td><td>28&Prime;</td><td>&mdash;</td></tr>
+            <tr><td>8mm Steel Rod</td><td>8mm OD</td><td>PIE</td><td>&mdash;</td><td>64&Prime;</td><td>&mdash;</td></tr>
+            <tr><td>Timing Belt</td><td>GT2 size</td><td>PIE</td><td>&mdash;</td><td>72&Prime;</td><td>&mdash;</td></tr>
+            <tr><td>GT2 Timing Pulley</td><td>14mm bore, 60 tooth</td><td><a href="https://www.gobilda.com/2mm-pitch-gt2-hub-mount-timing-belt-pulley-14mm-bore-60-tooth/">goBILDA</a></td><td>$7.99</td><td>2</td><td>$15.98</td></tr>
+            <tr><td>GT2 Timing Pulley</td><td>14mm bore, 60 tooth</td><td>PIE</td><td>&mdash;</td><td>2</td><td>&mdash;</td></tr>
+            <tr><td>HW1B-Y2F11-R Pushbutton E-Stop</td><td>Push/pull type (Part # HW1B-Y2F11-R)</td><td>PIE<br><a href="https://assets.alliedelec.com/image/upload/v1573038066/Datasheets/5709db73dbee58b37b1bf4712f041c2f.pdf">Datasheet</a></td><td>$49.23</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Hex Bolt (1/4-20)</td><td>1-1/4&Prime; long</td><td>Shop</td><td>$0.20</td><td>8</td><td>&mdash;</td></tr>
+            <tr><td>18ga Sheet Steel</td><td>14&Prime; x 12&Prime;</td><td>PIE</td><td>$14.99</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Ball Bearing</td><td>8mm bore skate bearings</td><td>PIE</td><td>$4.99</td><td>2</td><td>&mdash;</td></tr>
+            <tr><td>Thrust Bearings</td><td>8mm ID x 19mm OD</td><td><a href="https://www.amazon.com/dp/B0GGGVT5BX">Amazon</a></td><td>$5.39</td><td>1</td><td>$5.39</td></tr>
+            <tr><td>Exacto Blades</td><td>5 count</td><td><a href="https://www.mcmaster.com/38995A73/">McMaster</a></td><td>$2.80</td><td>1</td><td>$2.80</td></tr>
+            <tr><td>Aluminum Stock</td><td>4&Prime; x 1&Prime; rectangular bar</td><td><a href="https://www.mcmaster.com/8975K242-8975K322/">McMaster</a></td><td>$62.96</td><td>12&Prime;</td><td>$62.96</td></tr>
+            <tr><td>Cutting Mat</td><td>12 x 18&Prime;</td><td><a href="https://www.amazon.com/STFRBTH-Miniature-Bearings-Projects-Equipment/dp/B0GGGVT5BX/">Amazon</a></td><td>$8.99</td><td>1</td><td>$8.99</td></tr>
+            <tr><td>Raspberry Pi Screen</td><td>3.5in touch screen</td><td><a href="https://www.amazon.com/dp/B0BJDTL9J3">Amazon</a><br><a href="https://manuals.plus/asin/B0CMD7Y55M">Datasheet</a></td><td>$17.99</td><td>1</td><td>$17.99</td></tr>
+            <tr><td>Sticker Paper</td><td>Uncut, 30 sheets</td><td><a href="https://www.amazon.com/dp/B07T1HRYL5">Amazon</a></td><td>$6.09</td><td>1</td><td>$6.09</td></tr>
+            <tr><td>Sticker Paper</td><td>Precut, 30 sheets</td><td><a href="https://www.amazon.com/clp/B0CKGG6WYR">Amazon</a></td><td>$6.98</td><td>1</td><td>$6.98</td></tr>
+            <tr><td>TMC2208 Motor Driver</td><td>2pcs TMC2208 V1.2 3D Printer Stepper Motor Driver</td><td><a href="https://www.amazon.com/dp/B08DFVZV5Q">Amazon</a><br><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2202_TMC2208_TMC2224_datasheet_rev1.14.pdf">Datasheet</a></td><td>$9.99</td><td>1</td><td>$9.99</td></tr>
+            <tr><td>Quad Pattern Mount</td><td>1201 Series Quad Block Pattern Mount</td><td><a href="https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/">ServoCity</a></td><td>$20.97</td><td>1</td><td>$20.97</td></tr>
         </tbody>
     </table>
-    <p><strong>Total Known Cost: $87.31</strong></p>
+    <p><strong>Total Known Cost: $251.56</strong></p>
 
 </section>
 
-<section id="budget-breakdown-duplicate" hidden>
-    <h2>Budget Breakdown</h2>
-
-    <h3>Overview</h3>
-    <p>Summary of how our $250 budget was allocated.</p>
-
-    <h3>Table of Components</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Component</th>
-                <th>Description</th>
-                <th>Link</th>
-                <th>Unit Cost</th>
-                <th>Units</th>
-                <th>Cost</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Arduino Uno R3</td>
-                <td>Embedded microcontroller system board</td>
-                <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino store</a></td>
-                <td>$19.34</td>
-                <td>1</td>
-                <td>$19.34</td>
-            </tr>
-            <tr>
-                <td>CNC Shield</td>
-                <td>Motorshield extension board</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>CNC Driver</td>
-                <td>&mdash;</td>
-                <td><a href="https://www.amazon.com/dp/B01D2HL9T8">Amazon</a></td>
-                <td>$7.99</td>
-                <td>1</td>
-                <td>$7.99</td>
-            </tr>
-            <tr>
-                <td>A4988 Stepper Motor Drivers</td>
-                <td>A4988 Stepstick Stepper Motor Driver Module with Heat Sink</td>
-                <td><a href="https://www.amazon.com/dp/B07VFNZ6MY">Amazon</a></td>
-                <td>$2.04</td>
-                <td>2</td>
-                <td>$4.08</td>
-            </tr>
-            <tr>
-                <td>Limit Switch</td>
-                <td>KW4-3Z-3 Micro Limit Switch Lever Type</td>
-                <td><a href="https://www.amazon.com/Ruiwaer-KW4-3Z-3-Terminals-Momentary-Straight/dp/B0BB3VVFTR/">Amazon</a></td>
-                <td>$1.12</td>
-                <td>2</td>
-                <td>$2.24</td>
-            </tr>
-            <tr>
-                <td>Nema 17 Stepper Motor</td>
-                <td>42-48mm body, 1.7A stepper motor</td>
-                <td><a href="https://www.amazon.com/dp/B0FP1SNT6V">Amazon</a></td>
-                <td>$13.29</td>
-                <td>2</td>
-                <td>$26.58</td>
-            </tr>
-            <tr>
-                <td>Servo Motor</td>
-                <td>Vigor metal geared</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>12V Power Supply</td>
-                <td>&mdash;</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Arduino UNO</td>
-                <td>&mdash;</td>
-                <td>PIE/Robo Lab</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Bearing</td>
-                <td>For 8mm bar</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Spring</td>
-                <td>0.25 x 1 inch</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Linear Slide</td>
-                <td>uxcell 2pcs MGN7 150mm Linear Guide Rail</td>
-                <td><a href="https://www.amazon.com/dp/B0D54LDBHN">Amazon</a></td>
-                <td>$19.09</td>
-                <td>1</td>
-                <td>$19.09</td>
-            </tr>
-            <tr>
-                <td>Sharpie</td>
-                <td>Black felt tip</td>
-                <td>Floor</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Brass Pinion Gear</td>
-                <td>32 Pitch, 16 Tooth</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Straight Gear Rack</td>
-                <td>32 Pitch, 6 inches long</td>
-                <td>PIE</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 10mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>6</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2)</td>
-                <td>M2 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>8</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M2.5)</td>
-                <td>M2.5 x 12mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>1</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M3)</td>
-                <td>M3 x 16mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-            <tr>
-                <td>Socket Head Hex Bolt (M4)</td>
-                <td>M4 x 8mm</td>
-                <td>Shop</td>
-                <td>&mdash;</td>
-                <td>4</td>
-                <td>&mdash;</td>
-            </tr>
-        </tbody>
-    </table>
-    <p><strong>Total Known Cost: $87.31</strong></p>
-
-</section>
 <script src="final-product-carousel.js" defer></script>
 <script src="image-lightbox.js" defer></script>
 </body>
